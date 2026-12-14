@@ -52,7 +52,7 @@ def save(df: pd.DataFrame, path: Path) -> None:
         raise pd.errors.EmptyDataError
     if (not isinstance(df, pd.DataFrame)):
             raise TypeError
-    Path(path.parent).mkdir(parents=True, exist_ok=True)
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(path, index=False, header=False)
 
 
