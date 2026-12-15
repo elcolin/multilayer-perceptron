@@ -40,3 +40,11 @@ $$
 
 - $n_{in}$ : nombre d'entrées de la couche
 - $n_{out}$ : nombre de neurones de la couche
+
+## Todo
+
+- [ ] Implémenter Xavier
+- [ ] Implémenter la fonction d'activation
+- [ ] Implémenter la loss
+- [ ] Implémenter le calcul de la dérivée
+- [ ] Se renseigner sur le nombre de neurones : comment le choisir ?

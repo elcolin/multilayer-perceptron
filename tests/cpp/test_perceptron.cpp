@@ -5,7 +5,7 @@ TEST_CASE("Constructor")
 {
     SUBCASE("Input number equals 0")
     {
-        CHECK_THROWS_WITH(Perceptron(0), doctest::Contains("null"));
+        CHECK_THROWS_WITH(Perceptron<>(std::vector<double>{}), doctest::Contains("null"));
     }
 }
 
@@ -13,7 +13,7 @@ using doctest::Approx;
 
 TEST_CASE("forward")
 {
-    Perceptron<>        p(3);          // setup refait pour chaque SUBCASE
+    Perceptron<>        p(std::vector<double>(3, 0.0)); // setup refait pour chaque SUBCASE
     std::vector<double> x{1.0, 2.0, 3.0};
     SUBCASE("Empty vector")
     {

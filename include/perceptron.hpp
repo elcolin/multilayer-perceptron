@@ -4,6 +4,7 @@
 #include <vector>
 #include <numeric>
 #include <stdexcept>
+#include <utility>
 
 template<typename Activation = Sigmoid>
 class Perceptron
@@ -13,9 +14,9 @@ class Perceptron
         double              _bias;
 
     public:
-        explicit Perceptron(std::size_t nInputs) : _weights(nInputs, 0.0), _bias(0.0) 
+        explicit Perceptron(std::vector<double> weights) : _weights(std::move(weights)), _bias(0.0) 
         {
-            if (nInputs == 0)
+            if (_weights.empty())
                 throw std::invalid_argument("Perceptron::Perceptron: number of inputs can't be null");
         }
 
