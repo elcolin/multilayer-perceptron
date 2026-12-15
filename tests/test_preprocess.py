@@ -1,4 +1,5 @@
 import preprocess
+import numpy as np
 import pandas as pd
 from    pandas.testing import assert_frame_equal
 import pytest
@@ -140,3 +141,56 @@ def test_split_low_ratio(clean_df):
     assert_frame_equal(sample, t)
     sample = pd.DataFrame(clean_df[0::])
     assert_frame_equal(sample, v)
+
+# ---------- fit_scaler ----------
+@pytest.fixture
+def features():
+    """Features only (no label): f3 is constant."""
+    return pd.DataFrame({
+            2: [1.0, 2.0, 3.0],
+            3: [100.0, 200.0, 300.0],
+            4: [5.0, 5.0, 5.0]
+            })
+
+def test_fit_scaler_mean(features: pd.DataFrame):            # one mean per column
+    mean, _ = preprocess.fit_scaler(features)
+    np.testing.assert_allclose(mean, [2.0, 200.0, 5.0])
+
+def test_fit_scaler_std(features: pd.DataFrame):             # divides by n, and constant column: 0 -> 1
+    _, std = preprocess.fit_scaler(features)
+    np.testing.assert_allclose(std, [np.sqrt(2 / 3), 100 * np.sqrt(2 / 3), 1.0])
+
+def test_fit_scaler_does_not_modify_input(features: pd.DataFrame):
+    original = features.copy()
+    preprocess.fit_scaler(features)
+    assert_frame_equal(features, original)
+
+# ---------- transform ----------
+def test_transform_values():                                 # z = (x - mean) / std
+    X = pd.DataFrame({2: [10.0, 14.0], 3: [0.0, 300.0]})
+    result = preprocess.transform(X, np.array([12.0, 100.0]), np.array([2.0, 50.0]))
+    assert_frame_equal(result, pd.DataFrame({2: [-1.0, 1.0], 3: [-2.0, 4.0]}))
+
+def test_transform_train_is_standardized(features: pd.DataFrame):
+    mean, std = preprocess.fit_scaler(features)
+    result = preprocess.transform(features, mean, std).to_numpy()
+    np.testing.assert_allclose(result.mean(axis=0), [0.0, 0.0, 0.0], atol=1e-12)
+    np.testing.assert_allclose(result.std(axis=0), [1.0, 1.0, 0.0], atol=1e-12)
+
+def test_transform_constant_column(features: pd.DataFrame):  # zeros, not nan
+    mean, std = preprocess.fit_scaler(features)
+    result = preprocess.transform(features, mean, std)
+    assert (result[4] == 0.0).all()
+
+def test_transform_validation_uses_train_stats(features: pd.DataFrame):
+    mean, std = preprocess.fit_scaler(features)
+    valid = pd.DataFrame({2: [2.0], 3: [400.0], 4: [6.0]}, index=[3])   # index continues after split
+    result = preprocess.transform(valid, mean, std)
+    expected = pd.DataFrame({2: [0.0], 3: [np.sqrt(6)], 4: [1.0]}, index=[3])
+    assert_frame_equal(result, expected)
+
+def test_transform_does_not_modify_input(features: pd.DataFrame):
+    original = features.copy()
+    mean, std = preprocess.fit_scaler(features)
+    preprocess.transform(features, mean, std)
+    assert_frame_equal(features, original)

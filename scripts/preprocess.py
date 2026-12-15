@@ -1,8 +1,8 @@
 import pandas as pd
+import numpy as np
 import argparse
 import sys
 import math
-import utils as u
 from datetime import datetime
 from pathlib import Path
 
@@ -17,6 +17,21 @@ def check_numeric_features(df: pd.DataFrame) -> None:
     for col in df.columns[2:]:
         if not pd.api.types.is_numeric_dtype(df[col]):
             raise ValueError(f"column {col} is not numeric (dtype: {df[col].dtype})")
+
+def fit_scaler(df: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
+    """Compute the mean and standard deviation of each column (feature).
+    Call this on the training set only, then reuse mean and std
+    for the validation set.
+    """
+    values = df.to_numpy()
+    mean = np.mean(values, axis=0) # axis = 0 means mean per column
+    std = np.std(values, axis=0)
+    std[std == 0] = 1.0
+    return mean, std
+
+def transform(df: pd.DataFrame, mean: np.ndarray, std: np.ndarray) -> pd.DataFrame:
+    """Apply the z-score: (x - mean) / std."""
+    return (df - mean) / std
 
 def clean(df: pd.DataFrame) -> pd.DataFrame:
     """Retire l'identifiant, convertit le label M/B en 1/0 et le place en premiere colonne."""
@@ -65,6 +80,9 @@ def main() -> None:
         df = load_dataset(Path.cwd() / args.dataset)
         df = clean(df)
         tf, vf = split(df, args.train_ratio)
+        tmean, tstd = fit_scaler(tf)
+        tf = transform(tf, tmean, tstd)
+        vf = transform(vf, tmean, tstd)
         save(tf, Path.cwd() / args.output / f"training_data_{datetime.now().strftime("%Y%m%d-%H%M%S")}.csv")
         save(vf, Path.cwd() / args.output / f"validation_data_{datetime.now().strftime("%Y%m%d-%H%M%S")}.csv")
 
