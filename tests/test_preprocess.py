@@ -3,7 +3,6 @@ import pandas as pd
 from    pandas.testing import assert_frame_equal
 import pytest
 from pathlib import Path
-import utils as u
 
 @pytest.fixture
 def raw_df(raw_csv: str) -> pd.DataFrame:
@@ -89,7 +88,7 @@ def test_save_clean_dataset(tmp_path: Path, clean_df: pd.DataFrame):
     preprocess.save(clean_df, path=str(s))
     cf = pd.read_csv(str(s), header=None)
     cf.columns = cf.columns.astype(int)
-    clean_df = u.normalize(clean_df)
+    clean_df.columns = range(clean_df.shape[1])
     assert_frame_equal(clean_df, cf, check_names=False)
 
 def test_save_invalid_dataset(tmp_path: Path):

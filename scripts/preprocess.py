@@ -26,7 +26,6 @@ def clean(df: pd.DataFrame) -> pd.DataFrame:
         raise pd.errors.EmptyDataError
     df = df.drop(columns=0)
     df[1] = df[1].map({"M": 1, "B": 0})
-    u.normalize(df)
     return df
 
 
