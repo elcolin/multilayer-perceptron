@@ -6,6 +6,8 @@ import math
 from datetime import datetime
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parent.parent   # racine du projet
+
 def load_dataset(path: Path) -> pd.DataFrame:
     """Lit le CSV brut (sans en-tete) et le renvoie sous forme de DataFrame."""
     df = pd.read_csv(path, header=None)
@@ -72,19 +74,19 @@ def save(df: pd.DataFrame, path: Path) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="...")
-    parser.add_argument("--dataset", type=Path, default=Path("data/data.csv"))
-    parser.add_argument("--output", type=Path, default=Path("output"))
+    parser.add_argument("--dataset", type=Path, default=ROOT / "data/data.csv")
+    parser.add_argument("--output", type=Path, default=ROOT / "output")
     parser.add_argument("--train-ratio", type=float, default=0.8)
     args = parser.parse_args()
     try:
-        df = load_dataset(Path.cwd() / args.dataset)
+        df = load_dataset(args.dataset)
         df = clean(df)
         tf, vf = split(df, args.train_ratio)
-        tmean, tstd = fit_scaler(tf)
-        tf = transform(tf, tmean, tstd)
-        vf = transform(vf, tmean, tstd)
-        save(tf, Path.cwd() / args.output / f"training_data_{datetime.now().strftime("%Y%m%d-%H%M%S")}.csv")
-        save(vf, Path.cwd() / args.output / f"validation_data_{datetime.now().strftime("%Y%m%d-%H%M%S")}.csv")
+        tmean, tstd = fit_scaler(tf.iloc[:, 1:])
+        tf = pd.concat([tf.iloc[:, :1], transform(tf.iloc[:, 1:], tmean, tstd)], axis=1)
+        vf = pd.concat([vf.iloc[:, :1], transform(vf.iloc[:, 1:], tmean, tstd)], axis=1)
+        save(tf, args.output / f"training_data_{datetime.now().strftime("%Y%m%d-%H%M%S")}.csv")
+        save(vf, args.output / f"validation_data_{datetime.now().strftime("%Y%m%d-%H%M%S")}.csv")
 
     except FileNotFoundError as e:
         print(f"error: file not found: {e.filename}", file=sys.stderr)
