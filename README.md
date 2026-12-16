@@ -41,10 +41,64 @@ $$
 - $n_{in}$ : nombre d'entrées de la couche
 - $n_{out}$ : nombre de neurones de la couche
 
+### Activation des couches cachées (sigmoïde)
+
+Ramène le score $z$ du neurone entre 0 et 1, et rend le réseau non linéaire.
+
+$$
+z = \sum_i w_i \, a_i + b \qquad a = \sigma(z) = \frac{1}{1 + e^{-z}}
+$$
+
+Sa dérivée, utilisée pendant la rétropropagation :
+
+$$
+\sigma'(z) = \sigma(z) \, (1 - \sigma(z))
+$$
+
+- $a_i$ : entrées du neurone, $w_i$ : poids, $b$ : biais
+- $a$ : sortie du neurone
+- $\sigma$ désigne ici la sigmoïde, et non l'écart-type du z-score
+- $\sigma'(z)$ vaut au maximum 0.25 (en $z = 0$) et tend vers 0 quand $|z|$ est grand : le neurone **sature** et n'apprend presque plus
+
+### Fonction de perte (log loss)
+
+Mesure l'écart entre les probabilités prédites et la vraie classe. Elle se calcule uniquement à la sortie du réseau, en moyenne sur les $N$ exemples.
+
+$$
+L = -\frac{1}{N} \sum_{n=1}^{N} \sum_{k=1}^{2} y_{n,k} \, \log(p_{n,k})
+$$
+
+- $y_{n,k}$ : 1 si l'exemple $n$ appartient à la classe $k$, 0 sinon
+- $p_{n,k}$ : probabilité prédite par softmax pour la classe $k$
+
+Avec deux classes, elle s'écrit aussi sous sa forme binaire (**binary cross-entropy**), strictement équivalente :
+
+$$
+L = -\frac{1}{N} \sum_{n=1}^{N} \Big[ y_n \, \log(p_n) + (1 - y_n) \, \log(1 - p_n) \Big]
+$$
+
+- $y_n$ : 1 si la tumeur $n$ est maligne, 0 si elle est bénigne
+- $p_n$ : probabilité prédite $P(\text{Malin})$, donc $1 - p_n = P(\text{Bénin})$
+
+Pour un seul exemple, il ne reste que la probabilité $p_c$ donnée à la bonne classe : $L = -\log(p_c)$. Une erreur commise avec assurance coûte donc très cher :
+
+| $p_c$ | Loss |
+|---|---|
+| 0.99 | 0.01 |
+| 0.50 | 0.69 |
+| 0.01 | 4.61 |
+
+Combinée à softmax, sa dérivée par rapport aux scores $z_k$ de la couche de sortie se simplifie (pour un exemple). C'est le point de départ de la rétropropagation :
+
+$$
+\frac{\partial L}{\partial z_k} = p_k - y_k
+$$
+
 ## Todo
 
-- [ ] Implémenter Xavier
-- [ ] Implémenter la fonction d'activation
+- [x] Implémenter Xavier
+- [x] Implémenter la fonction d'activation
 - [ ] Implémenter la loss
-- [ ] Implémenter le calcul de la dérivée
+- [X] Implémenter le calcul de la dérivée
 - [ ] Se renseigner sur le nombre de neurones : comment le choisir ?
+- [ ] Implementer softmax
