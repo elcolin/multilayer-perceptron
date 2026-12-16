@@ -11,6 +11,18 @@ Réseau de neurones (perceptron multicouche) qui classe une tumeur comme **béni
 - **Sortie** : 2 neurones, activation softmax → `P(Bénin)` et `P(Malin)`, dont la somme vaut 1
 - **Initialisation des poids** : Xavier (Glorot), biais à 0
 
+### Pourquoi des couches cachées ?
+
+![Frontières de décision selon le nombre de couches cachées et d'epochs](niveaux_entrainement.png)
+
+Trois réseaux entraînés sur des données **simulées** à 2 mesures, où une tumeur est maligne si une seule des deux mesures est élevée :
+
+- **0 couche cachée** : la frontière reste une droite, la loss se bloque à 0.69 (hésitation à 50/50), même après 10 000 epochs
+- **1 couche cachée** : la frontière se courbe et sépare les deux classes
+- **2 couches cachées** : l'apprentissage démarre plus lentement, pour un résultat équivalent sur ce problème simple
+
+L'entraînement améliore donc le réseau, mais seulement dans les limites de son architecture. Les scores affichés sont calculés sur les données d'entraînement.
+
 ## Formules
 
 ### Normalisation des entrées (z-score)
