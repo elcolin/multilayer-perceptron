@@ -7,15 +7,6 @@
 
 using doctest::Approx;
 
-namespace
-{
-    // Returns z unchanged: with a one-hot input, the output is the weight itself
-    struct Identity
-    {
-        static double apply(double z) { return z; }
-    };
-}
-
 TEST_CASE("Layer constructor")
 {
     std::mt19937 rng(42);
@@ -33,7 +24,7 @@ TEST_CASE("Layer constructor")
 TEST_CASE("Layer weights")
 {
     std::mt19937              rng(42);
-    Layer<Identity>           layer(2, 4, rng);
+    Layer<Linear>           layer(2, 4, rng);
     const std::vector<double> w0 = layer.forward({1.0, 0.0}); // first weight of each neuron
     const std::vector<double> w1 = layer.forward({0.0, 1.0}); // second weight of each neuron
     REQUIRE(w0.size() == 4);
@@ -57,7 +48,7 @@ TEST_CASE("Layer weights")
     SUBCASE("Same seed, same weights")
     {
         std::mt19937    sameRng(42);
-        Layer<Identity> same(2, 4, sameRng);
+        Layer<Linear> same(2, 4, sameRng);
         CHECK(same.forward({1.0, 0.0}) == w0);
         CHECK(same.forward({0.0, 1.0}) == w1);
     }
@@ -80,7 +71,7 @@ TEST_CASE("Layer forward")
     SUBCASE("Applies the activation to each weighted sum")
     {
         std::mt19937              sameRng(42);
-        Layer<Identity>           linear(3, 5, sameRng); // same weights, no activation
+        Layer<Linear>           linear(3, 5, sameRng); // same weights, no activation
         const std::vector<double> x{1.0, 2.0, 3.0};
         const std::vector<double> z   = linear.forward(x);
         const std::vector<double> out = layer.forward(x);
