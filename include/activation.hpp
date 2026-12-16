@@ -10,8 +10,8 @@
 
 struct Linear
 {
-    
-}
+
+};
 
 struct Sigmoid
 {
