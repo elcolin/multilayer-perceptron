@@ -4,7 +4,7 @@ Réseau de neurones (perceptron multicouche) qui classe une tumeur comme **béni
 
 ## Architecture
 
-![Architecture du MLP](mlp_architecture.png)
+![Architecture du MLP](docs/images/mlp_architecture.png)
 
 - **Entrée** : 30 features
 - **Couches cachées** : 2 × 24 neurones, activation sigmoïde
@@ -13,7 +13,7 @@ Réseau de neurones (perceptron multicouche) qui classe une tumeur comme **béni
 
 ### Pourquoi des couches cachées ?
 
-![Frontières de décision selon le nombre de couches cachées et d'epochs](niveaux_entrainement.png)
+![Frontières de décision selon le nombre de couches cachées et d'epochs](docs/images/niveaux_entrainement.png)
 
 Trois réseaux entraînés sur des données **simulées** à 2 mesures, où une tumeur est maligne si une seule des deux mesures est élevée :
 
