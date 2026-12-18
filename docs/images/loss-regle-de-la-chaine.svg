@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 890" width="860" height="890" font-family="'DejaVu Sans', Arial, sans-serif" font-size="17" text-anchor="middle">
+<title>La dérivée de la loss, répartie sur les couches</title><defs>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563a8"/></marker>
+<marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2500f"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f7d4f"/></marker>
+</defs><rect width="860" height="890" rx="12" fill="#fff"/>
+<text x="30" y="42" fill="#2563a8" font-size="20" text-anchor="start" font-weight="bold">1. Aller : on calcule la loss, une étape à la fois</text>
+<rect x="20.0" y="90" width="100" height="76" rx="8" fill="#e6f0fa" stroke="#2563a8" stroke-width="2"/>
+<text x="70" y="119" fill="#2563a8" font-size="16" text-anchor="middle">poids w¹</text>
+<text x="70" y="149" fill="#1f2933" font-size="19" text-anchor="middle" font-weight="bold">0,4</text>
+<rect x="175.0" y="90" width="110" height="76" rx="8" fill="#e6f0fa" stroke="#2563a8" stroke-width="2"/>
+<text x="230" y="119" fill="#2563a8" font-size="16" text-anchor="middle">z¹</text>
+<text x="230" y="149" fill="#1f2933" font-size="19" text-anchor="middle" font-weight="bold">0,80</text>
+<rect x="380.0" y="90" width="110" height="76" rx="8" fill="#e6f0fa" stroke="#2563a8" stroke-width="2"/>
+<text x="435" y="119" fill="#2563a8" font-size="16" text-anchor="middle">a¹</text>
+<text x="435" y="149" fill="#1f2933" font-size="19" text-anchor="middle" font-weight="bold">0,69</text>
+<rect x="580.0" y="90" width="110" height="76" rx="8" fill="#e6f0fa" stroke="#2563a8" stroke-width="2"/>
+<text x="635" y="119" fill="#2563a8" font-size="16" text-anchor="middle">z²</text>
+<text x="635" y="149" fill="#1f2933" font-size="14" text-anchor="middle" font-weight="bold">0,34 ; −0,05</text>
+<rect x="750.0" y="90" width="90" height="76" rx="8" fill="#e6f0fa" stroke="#2563a8" stroke-width="2"/>
+<text x="795" y="119" fill="#2563a8" font-size="16" text-anchor="middle">loss L</text>
+<text x="795" y="149" fill="#1f2933" font-size="19" text-anchor="middle" font-weight="bold">0,91</text>
+<line x1="122.0" y1="128" x2="172.0" y2="128" stroke="#2563a8" stroke-width="2.5" marker-end="url(#b)"/>
+<text x="147.0" y="118" fill="#2563a8" font-size="13" text-anchor="middle">× x</text>
+<text x="147.0" y="147" fill="#2563a8" font-size="13" text-anchor="middle">+ …</text>
+<line x1="287.0" y1="128" x2="377.0" y2="128" stroke="#2563a8" stroke-width="2.5" marker-end="url(#b)"/>
+<text x="332.0" y="118" fill="#2563a8" font-size="13" text-anchor="middle">σ</text>
+<text x="332.0" y="147" fill="#2563a8" font-size="13" text-anchor="middle"></text>
+<line x1="492.0" y1="128" x2="577.0" y2="128" stroke="#2563a8" stroke-width="2.5" marker-end="url(#b)"/>
+<text x="534.5" y="118" fill="#2563a8" font-size="13" text-anchor="middle">× w²</text>
+<text x="534.5" y="147" fill="#2563a8" font-size="13" text-anchor="middle">+ …</text>
+<line x1="692.0" y1="128" x2="747.0" y2="128" stroke="#2563a8" stroke-width="2.5" marker-end="url(#b)"/>
+<text x="719.5" y="118" fill="#2563a8" font-size="13" text-anchor="middle">softmax</text>
+<text x="719.5" y="147" fill="#2563a8" font-size="13" text-anchor="middle">−log</text>
+<text x="30" y="200" fill="#6b7785" font-size="14" text-anchor="start">On suit le neurone caché du haut. z² a deux valeurs : une pour « bénin », une pour « malin ».</text>
+<line x1="30" y1="222" x2="830" y2="222" stroke="#d5dbe1" stroke-width="1.5"/>
+<text x="30" y="260" fill="#c2500f" font-size="20" text-anchor="start" font-weight="bold">2. Retour : chaque couche multiplie par SA dérivée</text>
+<rect x="10" y="282" width="360" height="368" rx="10" fill="#f3f5f7"/>
+<text x="190.0" y="308" fill="#1f2933" font-size="16" text-anchor="middle" font-weight="bold">Couche cachée</text>
+<text x="190.0" y="329" fill="#6b7785" font-size="14" text-anchor="middle">backward</text>
+<rect x="375" y="282" width="195" height="368" rx="10" fill="#f3f5f7"/>
+<text x="472.5" y="308" fill="#1f2933" font-size="16" text-anchor="middle" font-weight="bold">Couche de sortie</text>
+<text x="472.5" y="329" fill="#6b7785" font-size="14" text-anchor="middle">backward</text>
+<rect x="575" y="282" width="275" height="368" rx="10" fill="#f3f5f7"/>
+<text x="712.5" y="308" fill="#1f2933" font-size="16" text-anchor="middle" font-weight="bold">Loss</text>
+<text x="712.5" y="329" fill="#6b7785" font-size="14" text-anchor="middle">CrossEntropy::gradient</text>
+<rect x="750.0" y="346" width="90" height="112" rx="8" fill="#fdeee3" stroke="#c2500f" stroke-width="2"/>
+<text x="795" y="389" fill="#c2500f" font-size="16" text-anchor="middle">départ</text>
+<text x="795" y="443" fill="#1f2933" font-size="20" text-anchor="middle" font-weight="bold">L</text>
+<rect x="580.0" y="346" width="110" height="112" rx="8" fill="#fdeee3" stroke="#c2500f" stroke-width="2"/>
+<text x="615" y="375.44" fill="#c2500f" font-size="18" text-anchor="middle" font-weight="bold">∂L</text>
+<text x="615" y="402.44" fill="#c2500f" font-size="18" text-anchor="middle" font-weight="bold">∂z²</text>
+<line x1="596.1" y1="383" x2="633.9" y2="383" stroke="#c2500f" stroke-width="1.8"/>
+<text x="661" y="389" fill="#c2500f" font-size="17" text-anchor="middle" font-weight="bold">= δ²</text>
+<text x="635" y="443" fill="#1f2933" font-size="13" text-anchor="middle" font-weight="bold">+0,60 ; −0,60</text>
+<rect x="380.0" y="346" width="110" height="112" rx="8" fill="#fdeee3" stroke="#c2500f" stroke-width="2"/>
+<text x="435" y="375.44" fill="#c2500f" font-size="18" text-anchor="middle" font-weight="bold">∂L</text>
+<text x="435" y="402.44" fill="#c2500f" font-size="18" text-anchor="middle" font-weight="bold">∂a¹</text>
+<line x1="416.1" y1="383" x2="453.9" y2="383" stroke="#c2500f" stroke-width="1.8"/>
+<text x="435" y="443" fill="#1f2933" font-size="20" text-anchor="middle" font-weight="bold">+0,60</text>
+<rect x="175.0" y="346" width="110" height="112" rx="8" fill="#fdeee3" stroke="#c2500f" stroke-width="2"/>
+<text x="210" y="375.44" fill="#c2500f" font-size="18" text-anchor="middle" font-weight="bold">∂L</text>
+<text x="210" y="402.44" fill="#c2500f" font-size="18" text-anchor="middle" font-weight="bold">∂z¹</text>
+<line x1="191.1" y1="383" x2="228.9" y2="383" stroke="#c2500f" stroke-width="1.8"/>
+<text x="256" y="389" fill="#c2500f" font-size="17" text-anchor="middle" font-weight="bold">= δ¹</text>
+<text x="230" y="443" fill="#1f2933" font-size="20" text-anchor="middle" font-weight="bold">+0,13</text>
+<rect x="20.0" y="346" width="100" height="112" rx="8" fill="#e7f4ec" stroke="#2f7d4f" stroke-width="2"/>
+<text x="70" y="375.44" fill="#2f7d4f" font-size="18" text-anchor="middle" font-weight="bold">∂L</text>
+<text x="70" y="402.44" fill="#2f7d4f" font-size="18" text-anchor="middle" font-weight="bold">∂w¹</text>
+<line x1="51.1" y1="383" x2="88.9" y2="383" stroke="#2f7d4f" stroke-width="1.8"/>
+<text x="70" y="443" fill="#1f2933" font-size="20" text-anchor="middle" font-weight="bold">+0,13</text>
+<line x1="173.0" y1="402" x2="123.0" y2="402" stroke="#2f7d4f" stroke-width="2.5" marker-end="url(#g)"/>
+<text x="148.0" y="392" fill="#2f7d4f" font-size="13" text-anchor="middle" font-weight="bold">× x</text>
+<text x="148.0" y="421" fill="#2f7d4f" font-size="13" text-anchor="middle">1</text>
+<line x1="378.0" y1="402" x2="288.0" y2="402" stroke="#c2500f" stroke-width="2.5" marker-end="url(#o)"/>
+<text x="333.0" y="392" fill="#c2500f" font-size="13" text-anchor="middle" font-weight="bold">× a(1 − a)</text>
+<text x="333.0" y="421" fill="#c2500f" font-size="13" text-anchor="middle">0,21</text>
+<line x1="578.0" y1="402" x2="493.0" y2="402" stroke="#c2500f" stroke-width="2.5" marker-end="url(#o)"/>
+<text x="535.5" y="392" fill="#c2500f" font-size="13" text-anchor="middle" font-weight="bold">× w²</text>
+<text x="535.5" y="421" fill="#c2500f" font-size="13" text-anchor="middle">et somme</text>
+<line x1="748.0" y1="402" x2="693.0" y2="402" stroke="#c2500f" stroke-width="2.5" marker-end="url(#o)"/>
+<text x="720.5" y="392" fill="#c2500f" font-size="13" text-anchor="middle" font-weight="bold">p − y</text>
+<text x="720.5" y="421" fill="#c2500f" font-size="13" text-anchor="middle"></text>
+<text x="472" y="478" fill="#6b7785" font-size="13" text-anchor="middle">0,6 × 0,60</text>
+<text x="472" y="496" fill="#6b7785" font-size="13" text-anchor="middle">+ (−0,4) × (−0,60)</text>
+<rect x="380.0" y="520" width="110" height="112" rx="8" fill="#e7f4ec" stroke="#2f7d4f" stroke-width="2"/>
+<text x="435" y="549.44" fill="#2f7d4f" font-size="18" text-anchor="middle" font-weight="bold">∂L</text>
+<text x="435" y="576.44" fill="#2f7d4f" font-size="18" text-anchor="middle" font-weight="bold">∂w²</text>
+<line x1="416.1" y1="557" x2="453.9" y2="557" stroke="#2f7d4f" stroke-width="1.8"/>
+<text x="435" y="617" fill="#1f2933" font-size="20" text-anchor="middle" font-weight="bold">+0,41</text>
+<path d="M635,460 V576 H494" fill="none" stroke="#2f7d4f" stroke-width="2.5" marker-end="url(#g)"/>
+<text x="648" y="530" fill="#2f7d4f" font-size="13" text-anchor="start" font-weight="bold">× a¹ = 0,69</text>
+<text x="648" y="552" fill="#2f7d4f" font-size="13" text-anchor="start">(pour « bénin »)</text>
+<text x="190" y="540" fill="#c2500f" font-size="15" text-anchor="middle">Orange : l’erreur qui continue</text>
+<text x="190" y="562" fill="#c2500f" font-size="15" text-anchor="middle">à remonter</text>
+<text x="190" y="594" fill="#2f7d4f" font-size="15" text-anchor="middle">Vert : ce qui va dans _gradWeights</text>
+<line x1="30" y1="674" x2="830" y2="674" stroke="#d5dbe1" stroke-width="1.5"/>
+<text x="30" y="712" fill="#2f7d4f" font-size="20" text-anchor="start" font-weight="bold">3. Mis bout à bout : la dérivée complète pour w¹</text>
+<text x="75" y="764.92" fill="#1f2933" font-size="24" text-anchor="middle" font-weight="bold">∂L</text>
+<text x="75" y="800.92" fill="#1f2933" font-size="24" text-anchor="middle" font-weight="bold">∂w¹</text>
+<line x1="49.8" y1="775" x2="100.2" y2="775" stroke="#1f2933" stroke-width="1.8"/>
+<text x="130" y="783" fill="#1f2933" font-size="22" text-anchor="middle" font-weight="bold">=</text>
+<rect x="165.0" y="745" width="210" height="60" rx="8" fill="#fdeee3" stroke="#c2500f" stroke-width="2"/>
+<text x="270" y="783" fill="#1f2933" font-size="21" text-anchor="middle" font-weight="bold">0,60</text>
+<text x="270" y="828" fill="#c2500f" font-size="14" text-anchor="middle" font-weight="bold">(p − y) × w², additionné</text>
+<text x="270" y="848" fill="#6b7785" font-size="13" text-anchor="middle">loss + couche de sortie</text>
+<rect x="420.0" y="745" width="140" height="60" rx="8" fill="#fdeee3" stroke="#c2500f" stroke-width="2"/>
+<text x="490" y="783" fill="#1f2933" font-size="21" text-anchor="middle" font-weight="bold">0,21</text>
+<text x="490" y="828" fill="#c2500f" font-size="14" text-anchor="middle" font-weight="bold">a(1 − a)</text>
+<text x="490" y="848" fill="#6b7785" font-size="13" text-anchor="middle">couche cachée</text>
+<rect x="610.0" y="745" width="120" height="60" rx="8" fill="#fdeee3" stroke="#c2500f" stroke-width="2"/>
+<text x="670" y="783" fill="#1f2933" font-size="21" text-anchor="middle" font-weight="bold">1</text>
+<text x="670" y="828" fill="#c2500f" font-size="14" text-anchor="middle" font-weight="bold">x</text>
+<text x="670" y="848" fill="#6b7785" font-size="13" text-anchor="middle">couche cachée</text>
+<text x="397" y="782" fill="#1f2933" font-size="22" text-anchor="middle" font-weight="bold">×</text>
+<text x="585" y="782" fill="#1f2933" font-size="22" text-anchor="middle" font-weight="bold">×</text>
+<text x="785" y="782" fill="#2f7d4f" font-size="20" text-anchor="middle" font-weight="bold">≈ +0,13</text>
+</svg>

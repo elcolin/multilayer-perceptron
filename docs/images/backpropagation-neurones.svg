@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 1700" width="860" height="1700" font-family="'DejaVu Sans', Arial, sans-serif" font-size="17" fill="#1f2933" text-anchor="middle">
+<title>La backpropagation, neurone par neurone</title><defs>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563a8"/></marker>
+<marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2500f"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f7d4f"/></marker>
+<marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b4bdc6"/></marker>
+</defs><rect width="860" height="1700" rx="12" fill="#fff"/>
+<text x="30" y="45" fill="#2563a8" font-size="20" text-anchor="start" font-weight="bold">1. Aller : chaque neurone calcule sa valeur</text>
+<line x1="118.0" y1="125.0" x2="270.0" y2="125.0" stroke="#2563a8" stroke-width="2" marker-end="url(#b)"/>
+<line x1="112.5" y1="144.8" x2="275.8" y2="244.2" stroke="#2563a8" stroke-width="2" marker-end="url(#b)"/>
+<line x1="112.5" y1="245.2" x2="275.8" y2="145.8" stroke="#2563a8" stroke-width="2" marker-end="url(#b)"/>
+<line x1="118.0" y1="265.0" x2="270.0" y2="265.0" stroke="#2563a8" stroke-width="2" marker-end="url(#b)"/>
+<line x1="348.0" y1="125.0" x2="500.0" y2="125.0" stroke="#2563a8" stroke-width="2" marker-end="url(#b)"/>
+<line x1="342.5" y1="144.8" x2="505.8" y2="244.2" stroke="#2563a8" stroke-width="2" marker-end="url(#b)"/>
+<line x1="342.5" y1="245.2" x2="505.8" y2="145.8" stroke="#2563a8" stroke-width="2" marker-end="url(#b)"/>
+<line x1="348.0" y1="265.0" x2="500.0" y2="265.0" stroke="#2563a8" stroke-width="2" marker-end="url(#b)"/>
+<rect x="144.8" y="113.0" width="37.6" height="24" rx="5" fill="#fff" stroke="#2563a8"/>
+<text x="164" y="130" fill="#2563a8" font-size="15" text-anchor="middle">0,4</text>
+<rect x="138.1" y="162.6" width="46.8" height="24" rx="5" fill="#fff" stroke="#2563a8"/>
+<text x="161" y="180" fill="#2563a8" font-size="15" text-anchor="middle">−0,6</text>
+<rect x="142.7" y="203.4" width="37.6" height="24" rx="5" fill="#fff" stroke="#2563a8"/>
+<text x="161" y="220" fill="#2563a8" font-size="15" text-anchor="middle">0,8</text>
+<rect x="144.8" y="253.0" width="37.6" height="24" rx="5" fill="#fff" stroke="#2563a8"/>
+<text x="164" y="270" fill="#2563a8" font-size="15" text-anchor="middle">0,2</text>
+<rect x="374.8" y="113.0" width="37.6" height="24" rx="5" fill="#fff" stroke="#2563a8"/>
+<text x="394" y="130" fill="#2563a8" font-size="15" text-anchor="middle">0,6</text>
+<rect x="368.1" y="162.6" width="46.8" height="24" rx="5" fill="#fff" stroke="#2563a8"/>
+<text x="391" y="180" fill="#2563a8" font-size="15" text-anchor="middle">−0,4</text>
+<rect x="368.1" y="203.4" width="46.8" height="24" rx="5" fill="#fff" stroke="#2563a8"/>
+<text x="391" y="220" fill="#2563a8" font-size="15" text-anchor="middle">−0,2</text>
+<rect x="374.8" y="253.0" width="37.6" height="24" rx="5" fill="#fff" stroke="#2563a8"/>
+<text x="394" y="270" fill="#2563a8" font-size="15" text-anchor="middle">0,6</text>
+<circle cx="80" cy="125" r="36" fill="#e6f0fa" stroke="#2563a8" stroke-width="2.5"/>
+<text x="80" y="131" fill="#1f2933" font-size="18" text-anchor="middle" font-weight="bold">1,0</text>
+<circle cx="310" cy="125" r="36" fill="#e6f0fa" stroke="#2563a8" stroke-width="2.5"/>
+<text x="310" y="131" fill="#1f2933" font-size="18" text-anchor="middle" font-weight="bold">0,69</text>
+<circle cx="540" cy="125" r="36" fill="#e6f0fa" stroke="#2563a8" stroke-width="2.5"/>
+<text x="540" y="131" fill="#1f2933" font-size="18" text-anchor="middle" font-weight="bold">0,60</text>
+<text x="592" y="131" fill="#2563a8" font-size="17" text-anchor="start" font-weight="bold">bénin : 60 %</text>
+<circle cx="80" cy="265" r="36" fill="#e6f0fa" stroke="#2563a8" stroke-width="2.5"/>
+<text x="80" y="271" fill="#1f2933" font-size="18" text-anchor="middle" font-weight="bold">0,5</text>
+<circle cx="310" cy="265" r="36" fill="#e6f0fa" stroke="#2563a8" stroke-width="2.5"/>
+<text x="310" y="271" fill="#1f2933" font-size="18" text-anchor="middle" font-weight="bold">0,38</text>
+<circle cx="540" cy="265" r="36" fill="#e6f0fa" stroke="#2563a8" stroke-width="2.5"/>
+<text x="540" y="271" fill="#1f2933" font-size="18" text-anchor="middle" font-weight="bold">0,40</text>
+<text x="592" y="271" fill="#2563a8" font-size="17" text-anchor="start" font-weight="bold">malin : 40 %</text>
+<text x="80" y="335" fill="#7b8794" font-size="15" text-anchor="middle">entrées</text>
+<text x="310" y="335" fill="#7b8794" font-size="15" text-anchor="middle">neurones cachés</text>
+<text x="540" y="335" fill="#7b8794" font-size="15" text-anchor="middle">sortie</text>
+<text x="30" y="375" fill="#1f2933" font-size="17" text-anchor="start">Le patient est malin, mais le réseau penche pour « bénin ». Loss : 0,91.</text>
+<text x="30" y="402" fill="#7b8794" font-size="15" text-anchor="start">Sur chaque flèche : le poids de la connexion.</text>
+<line x1="30" y1="428" x2="830" y2="428" stroke="#d5dbe1" stroke-width="1.5"/>
+<text x="30" y="465" fill="#c2500f" font-size="20" text-anchor="start" font-weight="bold">2. Chaque neurone de sortie mesure son erreur</text>
+<line x1="118.0" y1="545.0" x2="270.0" y2="545.0" stroke="#b4bdc6" stroke-width="1.3" marker-end="url(#k)"/>
+<line x1="112.5" y1="564.8" x2="275.8" y2="664.2" stroke="#b4bdc6" stroke-width="1.3" marker-end="url(#k)"/>
+<line x1="112.5" y1="665.2" x2="275.8" y2="565.8" stroke="#b4bdc6" stroke-width="1.3" marker-end="url(#k)"/>
+<line x1="118.0" y1="685.0" x2="270.0" y2="685.0" stroke="#b4bdc6" stroke-width="1.3" marker-end="url(#k)"/>
+<line x1="348.0" y1="545.0" x2="500.0" y2="545.0" stroke="#b4bdc6" stroke-width="1.3" marker-end="url(#k)"/>
+<line x1="342.5" y1="564.8" x2="505.8" y2="664.2" stroke="#b4bdc6" stroke-width="1.3" marker-end="url(#k)"/>
+<line x1="342.5" y1="665.2" x2="505.8" y2="565.8" stroke="#b4bdc6" stroke-width="1.3" marker-end="url(#k)"/>
+<line x1="348.0" y1="685.0" x2="500.0" y2="685.0" stroke="#b4bdc6" stroke-width="1.3" marker-end="url(#k)"/>
+<circle cx="80" cy="545" r="36" fill="#f5f6f8" stroke="#b4bdc6" stroke-width="2.5"/>
+<text x="80" y="551" fill="#7b8794" font-size="18" text-anchor="middle" font-weight="bold">1,0</text>
+<circle cx="310" cy="545" r="36" fill="#f5f6f8" stroke="#b4bdc6" stroke-width="2.5"/>
+<text x="310" y="551" fill="#7b8794" font-size="18" text-anchor="middle" font-weight="bold">0,69</text>
+<circle cx="540" cy="545" r="36" fill="#fdeee3" stroke="#c2500f" stroke-width="2.5"/>
+<text x="540" y="551" fill="#c2500f" font-size="18" text-anchor="middle" font-weight="bold">+0,60</text>
+<text x="592" y="541" fill="#c2500f" font-size="17" text-anchor="start" font-weight="bold">0,60 − 0 = +0,60</text>
+<text x="592" y="565" fill="#7b8794" font-size="15" text-anchor="start">trop haut : à baisser</text>
+<circle cx="80" cy="685" r="36" fill="#f5f6f8" stroke="#b4bdc6" stroke-width="2.5"/>
+<text x="80" y="691" fill="#7b8794" font-size="18" text-anchor="middle" font-weight="bold">0,5</text>
+<circle cx="310" cy="685" r="36" fill="#f5f6f8" stroke="#b4bdc6" stroke-width="2.5"/>
+<text x="310" y="691" fill="#7b8794" font-size="18" text-anchor="middle" font-weight="bold">0,38</text>
+<circle cx="540" cy="685" r="36" fill="#fdeee3" stroke="#c2500f" stroke-width="2.5"/>
+<text x="540" y="691" fill="#c2500f" font-size="18" text-anchor="middle" font-weight="bold">−0,60</text>
+<text x="592" y="681" fill="#c2500f" font-size="17" text-anchor="start" font-weight="bold">0,40 − 1 = −0,60</text>
+<text x="592" y="705" fill="#7b8794" font-size="15" text-anchor="start">trop bas : à monter</text>
+<text x="30" y="795" fill="#1f2933" font-size="17" text-anchor="start">δ = p − y : ce que le réseau a dit, moins la vraie réponse.</text>
+<line x1="30" y1="848" x2="830" y2="848" stroke="#d5dbe1" stroke-width="1.5"/>
+<text x="30" y="885" fill="#c2500f" font-size="20" text-anchor="start" font-weight="bold">3. L’erreur remonte vers les neurones cachés</text>
+<line x1="118.0" y1="965.0" x2="270.0" y2="965.0" stroke="#b4bdc6" stroke-width="1.3" marker-end="url(#k)"/>
+<line x1="112.5" y1="984.8" x2="275.8" y2="1084.2" stroke="#b4bdc6" stroke-width="1.3" marker-end="url(#k)"/>
+<line x1="112.5" y1="1085.2" x2="275.8" y2="985.8" stroke="#b4bdc6" stroke-width="1.3" marker-end="url(#k)"/>
+<line x1="118.0" y1="1105.0" x2="270.0" y2="1105.0" stroke="#b4bdc6" stroke-width="1.3" marker-end="url(#k)"/>
+<line x1="507.5" y1="984.8" x2="344.2" y2="1084.2" stroke="#b4bdc6" stroke-width="1.3" marker-end="url(#k)"/>
+<line x1="502.0" y1="1105.0" x2="350.0" y2="1105.0" stroke="#b4bdc6" stroke-width="1.3" marker-end="url(#k)"/>
+<line x1="502.0" y1="965.0" x2="350.0" y2="965.0" stroke="#c2500f" stroke-width="3.5" marker-end="url(#o)"/>
+<line x1="507.5" y1="1085.2" x2="344.2" y2="985.8" stroke="#c2500f" stroke-width="3.5" marker-end="url(#o)"/>
+<rect x="413.2" y="953.0" width="56.0" height="24" rx="5" fill="#fff" stroke="#c2500f"/>
+<text x="441" y="970" fill="#c2500f" font-size="15" text-anchor="middle">× 0,6</text>
+<rect x="442.3" y="1053.4" width="65.2" height="24" rx="5" fill="#fff" stroke="#c2500f"/>
+<text x="475" y="1070" fill="#c2500f" font-size="15" text-anchor="middle">× −0,4</text>
+<circle cx="80" cy="965" r="36" fill="#f5f6f8" stroke="#b4bdc6" stroke-width="2.5"/>
+<text x="80" y="971" fill="#7b8794" font-size="18" text-anchor="middle" font-weight="bold">1,0</text>
+<circle cx="540" cy="965" r="36" fill="#fdeee3" stroke="#c2500f" stroke-width="2.5"/>
+<text x="540" y="971" fill="#c2500f" font-size="18" text-anchor="middle" font-weight="bold">+0,60</text>
+<circle cx="80" cy="1105" r="36" fill="#f5f6f8" stroke="#b4bdc6" stroke-width="2.5"/>
+<text x="80" y="1111" fill="#7b8794" font-size="18" text-anchor="middle" font-weight="bold">0,5</text>
+<circle cx="540" cy="1105" r="36" fill="#fdeee3" stroke="#c2500f" stroke-width="2.5"/>
+<text x="540" y="1111" fill="#c2500f" font-size="18" text-anchor="middle" font-weight="bold">−0,60</text>
+<circle cx="310" cy="965" r="36" fill="#fdeee3" stroke="#c2500f" stroke-width="2.5"/>
+<text x="310" y="971" fill="#c2500f" font-size="18" text-anchor="middle" font-weight="bold">+0,13</text>
+<circle cx="310" cy="1105" r="36" fill="#f5f6f8" stroke="#b4bdc6" stroke-width="2.5"/>
+<text x="310" y="1111" fill="#7b8794" font-size="18" text-anchor="middle" font-weight="bold">−0,11</text>
+<text x="310" y="1163" fill="#7b8794" font-size="15" text-anchor="middle">même calcul</text>
+<text x="592" y="971" fill="#c2500f" font-size="15" text-anchor="start">envoie 0,6 × 0,60 = +0,36</text>
+<text x="592" y="1111" fill="#c2500f" font-size="15" text-anchor="start">envoie −0,4 × (−0,60) = +0,24</text>
+<text x="30" y="1202" fill="#1f2933" font-size="17" text-anchor="start">Le neurone du haut additionne : 0,36 + 0,24 = 0,60</text>
+<text x="30" y="1232" fill="#1f2933" font-size="17" text-anchor="start">puis multiplie par a(1 − a) = 0,69 × 0,31 ≈ 0,21, donc δ ≈ +0,13.</text>
+<line x1="30" y1="1268" x2="830" y2="1268" stroke="#d5dbe1" stroke-width="1.5"/>
+<text x="30" y="1305" fill="#2f7d4f" font-size="20" text-anchor="start" font-weight="bold">4. Chaque poids est corrigé</text>
+<line x1="118.0" y1="1385.0" x2="270.0" y2="1385.0" stroke="#2f7d4f" stroke-width="1.8" marker-end="url(#g)"/>
+<line x1="112.5" y1="1404.8" x2="275.8" y2="1504.2" stroke="#2f7d4f" stroke-width="1.8" marker-end="url(#g)"/>
+<line x1="112.5" y1="1505.2" x2="275.8" y2="1405.8" stroke="#2f7d4f" stroke-width="1.8" marker-end="url(#g)"/>
+<line x1="118.0" y1="1525.0" x2="270.0" y2="1525.0" stroke="#2f7d4f" stroke-width="1.8" marker-end="url(#g)"/>
+<line x1="348.0" y1="1385.0" x2="500.0" y2="1385.0" stroke="#2f7d4f" stroke-width="4" marker-end="url(#g)"/>
+<line x1="342.5" y1="1404.8" x2="505.8" y2="1504.2" stroke="#2f7d4f" stroke-width="1.8" marker-end="url(#g)"/>
+<line x1="342.5" y1="1505.2" x2="505.8" y2="1405.8" stroke="#2f7d4f" stroke-width="1.8" marker-end="url(#g)"/>
+<line x1="348.0" y1="1525.0" x2="500.0" y2="1525.0" stroke="#2f7d4f" stroke-width="1.8" marker-end="url(#g)"/>
+<rect x="140.2" y="1373.0" width="46.8" height="24" rx="5" fill="#fff" stroke="#2f7d4f"/>
+<text x="164" y="1390" fill="#2f7d4f" font-size="15" text-anchor="middle">0,34</text>
+<rect x="133.5" y="1422.6" width="56.0" height="24" rx="5" fill="#fff" stroke="#2f7d4f"/>
+<text x="161" y="1440" fill="#2f7d4f" font-size="15" text-anchor="middle">−0,54</text>
+<rect x="138.1" y="1463.4" width="46.8" height="24" rx="5" fill="#fff" stroke="#2f7d4f"/>
+<text x="161" y="1480" fill="#2f7d4f" font-size="15" text-anchor="middle">0,77</text>
+<rect x="140.2" y="1513.0" width="46.8" height="24" rx="5" fill="#fff" stroke="#2f7d4f"/>
+<text x="164" y="1530" fill="#2f7d4f" font-size="15" text-anchor="middle">0,23</text>
+<rect x="370.2" y="1373.0" width="46.8" height="24" rx="5" fill="#fff" stroke="#2f7d4f"/>
+<text x="394" y="1390" fill="#2f7d4f" font-size="15" text-anchor="middle">0,39</text>
+<rect x="363.5" y="1422.6" width="56.0" height="24" rx="5" fill="#fff" stroke="#2f7d4f"/>
+<text x="391" y="1440" fill="#2f7d4f" font-size="15" text-anchor="middle">−0,19</text>
+<rect x="363.5" y="1463.4" width="56.0" height="24" rx="5" fill="#fff" stroke="#2f7d4f"/>
+<text x="391" y="1480" fill="#2f7d4f" font-size="15" text-anchor="middle">−0,31</text>
+<rect x="370.2" y="1513.0" width="46.8" height="24" rx="5" fill="#fff" stroke="#2f7d4f"/>
+<text x="394" y="1530" fill="#2f7d4f" font-size="15" text-anchor="middle">0,71</text>
+<circle cx="80" cy="1385" r="36" fill="#e6f0fa" stroke="#2563a8" stroke-width="2.5"/>
+<text x="80" y="1391" fill="#1f2933" font-size="18" text-anchor="middle" font-weight="bold">1,0</text>
+<circle cx="310" cy="1385" r="36" fill="#e6f0fa" stroke="#2563a8" stroke-width="2.5"/>
+<text x="310" y="1391" fill="#1f2933" font-size="18" text-anchor="middle" font-weight="bold">0,69</text>
+<circle cx="540" cy="1385" r="36" fill="#fdeee3" stroke="#c2500f" stroke-width="2.5"/>
+<text x="540" y="1391" fill="#c2500f" font-size="18" text-anchor="middle" font-weight="bold">+0,60</text>
+<circle cx="80" cy="1525" r="36" fill="#e6f0fa" stroke="#2563a8" stroke-width="2.5"/>
+<text x="80" y="1531" fill="#1f2933" font-size="18" text-anchor="middle" font-weight="bold">0,5</text>
+<circle cx="310" cy="1525" r="36" fill="#e6f0fa" stroke="#2563a8" stroke-width="2.5"/>
+<text x="310" y="1531" fill="#1f2933" font-size="18" text-anchor="middle" font-weight="bold">0,38</text>
+<circle cx="540" cy="1525" r="36" fill="#fdeee3" stroke="#c2500f" stroke-width="2.5"/>
+<text x="540" y="1531" fill="#c2500f" font-size="18" text-anchor="middle" font-weight="bold">−0,60</text>
+<text x="592" y="1391" fill="#c2500f" font-size="15" text-anchor="start">← δ du neurone d’arrivée</text>
+<text x="310" y="1337" fill="#2563a8" font-size="15" text-anchor="middle">valeur de départ a</text>
+<text x="30" y="1605" fill="#1f2933" font-size="17" text-anchor="start">Flèche épaisse : gradient = δ × a = 0,60 × 0,69 ≈ 0,41</text>
+<text x="30" y="1633" fill="#1f2933" font-size="17" text-anchor="start">nouveau poids = 0,6 − η × 0,41 ≈ 0,39  (avec η = 0,5)</text>
+<text x="30" y="1665" fill="#2f7d4f" font-size="17" text-anchor="start" font-weight="bold">Après correction de tous les poids, la loss passe de 0,91 à 0,69.</text>
+</svg>
