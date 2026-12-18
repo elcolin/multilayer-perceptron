@@ -72,6 +72,36 @@ $$
 - $\sigma$ désigne ici la sigmoïde, et non l'écart-type du z-score
 - $\sigma'(z)$ vaut au maximum 0.25 (en $z = 0$) et tend vers 0 quand $|z|$ est grand : le neurone **sature** et n'apprend presque plus
 
+### Activation de la sortie (softmax)
+
+Transforme les scores $z_k$ de la couche de sortie en probabilités : toutes positives, et de somme 1.
+
+$$
+p_k = \frac{e^{z_k}}{\sum_j e^{z_j}}
+$$
+
+- $z_k$ : score du neurone de sortie de la classe $k$
+- $p_k$ : probabilité prédite pour la classe $k$
+- Contrairement à la sigmoïde, chaque sortie dépend de **tous** les scores de la couche
+
+Seuls les écarts entre les scores comptent. On peut donc soustraire le plus grand score à tous les autres sans changer le résultat, ce qui évite un dépassement (`std::exp(1000)` vaut `inf`) :
+
+$$
+p_k = \frac{e^{z_k - \max(z)}}{\sum_j e^{z_j - \max(z)}}
+$$
+
+Sa dérivée dépend du score que l'on fait varier :
+
+$$
+\frac{\partial p_i}{\partial z_j} =
+\begin{cases}
+p_i \, (1 - p_i) & \text{si } i = j \\
+-p_i \, p_j & \text{si } i \neq j
+\end{cases}
+$$
+
+Elle n'est pas calculée séparément dans le code : combinée à la log loss, elle se simplifie (voir ci-dessous).
+
 ### Fonction de perte (log loss)
 
 Mesure l'écart entre les probabilités prédites et la vraie classe. Elle se calcule uniquement à la sortie du réseau, en moyenne sur les $N$ exemples.
@@ -110,7 +140,8 @@ $$
 
 - [x] Implémenter Xavier
 - [x] Implémenter la fonction d'activation
-- [ ] Implémenter la loss
+- [X] Implémenter la loss
 - [X] Implémenter le calcul de la dérivée
-- [ ] Se renseigner sur le nombre de neurones : comment le choisir ?
-- [ ] Implementer softmax
+- [X] Implementer softmax
+- [ ] Implementer la backpropagation
+- [ ] Implementer les plots
