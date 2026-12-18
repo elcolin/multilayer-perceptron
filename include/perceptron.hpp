@@ -11,16 +11,19 @@ class Perceptron
 {
     private:
         std::vector<double> _weights; // un poids par feature (30)
+        std::vector<double> _gradWeights;
         double              _bias;
+        double              _gradBias;
 
     public:
         explicit Perceptron(std::vector<double> weights) : _weights(std::move(weights)), _bias(0.0) 
         {
             if (_weights.empty())
                 throw std::invalid_argument("Perceptron::Perceptron: number of inputs can't be null");
+            _gradWeights.reserve(weights.size());
         }
 
-        double forward(const std::vector<double>& x) const 
+        double forward(const std::vector<double>& x)
         {
             if (x.empty())
                 throw std::invalid_argument("Perceptron::forward: empty input vector");
@@ -29,4 +32,14 @@ class Perceptron
             double z = std::inner_product(x.begin(), x.end(), _weights.begin(), _bias);
             return Activation{}.apply(z);
         };
+        double backward(std::vector<double> grad, const std::vector<double> &input, std::vector<double> &inputGrad) const
+        {
+            const double delta = grad * Activation::derivative();
+            for (size_t i = 0; i < input.size(); ++i)
+            {
+                _gradWeights[i] += delta * input[i];
+                inputGrad[i] += delta * _weights[i];
+            }
+            _gradBias += delta;
+        }
 };

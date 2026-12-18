@@ -1,6 +1,7 @@
 #pragma once
 #include "layer.hpp"
 #include "activation.hpp"
+#include "loss.hpp"
 
 class Network {
 
@@ -17,11 +18,17 @@ class Network {
                 nIn = n;    // la sortie d'une couche est l'entree de la suivante
             }
         };
-        std::vector<double> forward(std::vector<double> x) const
+        std::vector<double> forward(std::vector<double> x)
         {
-            for (const auto& layer : _hidden)
+            for (auto& layer : _hidden)
                 x = layer.forward(x);
             return Softmax::apply(_output.forward(x));
+        }
+        void backward(const std::vector<double>& probs, std::size_t label)
+        {
+            std::vector<double> grad = _output.backward(CrossEntropy::gradient(probs, label));
+            for (auto it = _hidden.rbegin(); it != _hidden.rend(); ++it)
+                grad = it->backward(grad);
         }
 
 };
