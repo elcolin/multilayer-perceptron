@@ -33,7 +33,7 @@ TEST_CASE("Network forward")
 {
     std::mt19937              rng(42);
     std::vector<std::size_t>  hidden{4, 5}; // tailles differentes : detecte un mauvais enchainement
-    const Network             net(3, hidden, 2, rng);
+    Network             net(3, hidden, 2, rng);
     const std::vector<double> x{1.0, -2.0, 0.5};
 
     SUBCASE("One probability per class, sum equals 1")
@@ -48,9 +48,9 @@ TEST_CASE("Network forward")
     {
         // Memes poids que net : Network construit la sortie avant les couches cachees
         std::mt19937         sameRng(42);
-        const Layer<Linear>  output(5, 2, sameRng);
-        const Layer<Sigmoid> hidden1(3, 4, sameRng);
-        const Layer<Sigmoid> hidden2(4, 5, sameRng);
+        Layer<Linear>  output(5, 2, sameRng);
+        Layer<Sigmoid> hidden1(3, 4, sameRng);
+        Layer<Sigmoid> hidden2(4, 5, sameRng);
         const std::vector<double> expected =
             Softmax::apply(output.forward(hidden2.forward(hidden1.forward(x))));
         const std::vector<double> probs = net.forward(x);
@@ -61,7 +61,7 @@ TEST_CASE("Network forward")
     SUBCASE("Same seed, same output")
     {
         std::mt19937  sameRng(42);
-        const Network same(3, hidden, 2, sameRng);
+        Network same(3, hidden, 2, sameRng);
         CHECK(same.forward(x) == net.forward(x));
     }
     SUBCASE("Different inputs give different outputs")
@@ -71,7 +71,7 @@ TEST_CASE("Network forward")
     SUBCASE("No hidden layer")
     {
         std::vector<std::size_t>  none;
-        const Network             direct(3, none, 2, rng);
+        Network             direct(3, none, 2, rng);
         const std::vector<double> probs = direct.forward(x);
         REQUIRE(probs.size() == 2);
         CHECK(probs[0] + probs[1] == Approx(1.0));
