@@ -1,0 +1,420 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1330" width="1200" height="1330" font-family="'DejaVu Sans', Arial, sans-serif" fill="#1f2933">
+<title>Comment l'écart entre patients se referme, puis se rouvre pendant l'entraînement</title>
+<defs><marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#52606d"/></marker></defs>
+<rect width="1200" height="1330" rx="12" fill="#ffffff"/>
+<text x="600" y="44" font-size="25" fill="#1f2933" text-anchor="middle" font-weight="bold">L'entraînement rouvre l'écart entre les patients</text>
+<circle cx="455.0" cy="70" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<text x="470" y="76" font-size="15" fill="#1f2933" text-anchor="start">patient bénin</text>
+<path d="M640.0,63 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<text x="656" y="76" font-size="15" fill="#1f2933" text-anchor="start">patient malin</text>
+<text x="30" y="120" font-size="19" fill="#c2500f" text-anchor="start" font-weight="bold">1. Zoom : ce qu'une couche fait à l'écart, avant l'entraînement</text>
+<text x="195.0" y="158" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="bold">La couche reçoit</text>
+<line x1="60" y1="205" x2="330" y2="205" stroke="#cbd2d9" stroke-width="2"/>
+<text x="60" y="227" font-size="12" fill="#52606d" text-anchor="middle">0</text>
+<text x="330" y="227" font-size="12" fill="#52606d" text-anchor="middle">1</text>
+<line x1="105.4" y1="205" x2="284.6" y2="205" stroke="#c2500f" stroke-width="5" opacity="0.45"/>
+<circle cx="105.4" cy="205" r="8" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<path d="M284.6,196 l9,17 h-18 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<text x="195.0" y="255" font-size="16" fill="#c2500f" text-anchor="middle" font-weight="bold">écart 0,66</text>
+<text x="195.0" y="277" font-size="14" fill="#52606d" text-anchor="middle"></text>
+<line x1="365" y1="205" x2="425" y2="205" stroke="#52606d" stroke-width="2" marker-end="url(#k)"/>
+<text x="595.0" y="158" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="bold">× le poids (0,5)</text>
+<line x1="460" y1="205" x2="730" y2="205" stroke="#cbd2d9" stroke-width="2"/>
+<text x="460" y="227" font-size="12" fill="#52606d" text-anchor="middle">0</text>
+<text x="730" y="227" font-size="12" fill="#52606d" text-anchor="middle">1</text>
+<line x1="482.7" y1="205" x2="572.3" y2="205" stroke="#c2500f" stroke-width="5" opacity="0.45"/>
+<circle cx="482.7" cy="205" r="8" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<path d="M572.3,196 l9,17 h-18 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<text x="595.0" y="255" font-size="16" fill="#c2500f" text-anchor="middle" font-weight="bold">écart 0,33</text>
+<text x="595.0" y="277" font-size="14" fill="#52606d" text-anchor="middle">divisé par 2</text>
+<line x1="765" y1="205" x2="825" y2="205" stroke="#52606d" stroke-width="2" marker-end="url(#k)"/>
+<text x="995.0" y="158" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="bold">puis la sigmoïde</text>
+<line x1="860" y1="205" x2="1130" y2="205" stroke="#cbd2d9" stroke-width="2"/>
+<text x="860" y="227" font-size="12" fill="#52606d" text-anchor="middle">0</text>
+<text x="1130" y="227" font-size="12" fill="#52606d" text-anchor="middle">1</text>
+<line x1="1000.7" y1="205" x2="1022.7" y2="205" stroke="#c2500f" stroke-width="5" opacity="0.45"/>
+<circle cx="1000.7" cy="205" r="8" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<path d="M1022.7,196 l9,17 h-18 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<text x="995.0" y="255" font-size="16" fill="#c2500f" text-anchor="middle" font-weight="bold">écart 0,08</text>
+<text x="995.0" y="277" font-size="14" fill="#52606d" text-anchor="middle">divisé par 4</text>
+<line x1="30" y1="300" x2="1170" y2="300" stroke="#cbd2d9" stroke-width="1.5"/>
+<text x="30" y="338" font-size="19" fill="#2f7d4f" text-anchor="start" font-weight="bold">2. Le réseau entier, à six moments de l'entraînement</text>
+<text x="30" y="362" font-size="14" fill="#52606d" text-anchor="start">Un trait = un patient, de l'entrée (en haut) à la prédiction (en bas).</text>
+<text x="265.0" y="398" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="bold">Avant l'entraînement</text>
+<text x="265.0" y="417" font-size="13" fill="#52606d" text-anchor="middle">loss 0,70</text>
+<line x1="130" y1="442" x2="400" y2="442" stroke="#cbd2d9" stroke-width="1.5"/>
+<text x="30" y="447" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">Entrée</text>
+<line x1="130" y1="504" x2="400" y2="504" stroke="#cbd2d9" stroke-width="1.5"/>
+<text x="30" y="509" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">Couche 1</text>
+<line x1="130" y1="566" x2="400" y2="566" stroke="#cbd2d9" stroke-width="1.5"/>
+<text x="30" y="571" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">Couche 2</text>
+<line x1="130" y1="628" x2="400" y2="628" stroke="#cbd2d9" stroke-width="1.5"/>
+<text x="30" y="633" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">Couche 3</text>
+<line x1="130" y1="690" x2="400" y2="690" stroke="#cbd2d9" stroke-width="1.5"/>
+<text x="30" y="695" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">Prédiction</text>
+<polyline points="157.0,442 175.4,504 270.7,566 282.5,628 283.9,690" fill="none" stroke="#2563a8" stroke-width="1.4" opacity="0.5"/>
+<polyline points="184.0,442 192.5,504 272.8,566 282.7,628 284.0,690" fill="none" stroke="#2563a8" stroke-width="1.4" opacity="0.5"/>
+<polyline points="211.0,442 213.7,504 275.4,566 283.1,628 284.0,690" fill="none" stroke="#2563a8" stroke-width="1.4" opacity="0.5"/>
+<polyline points="238.0,442 238.4,504 278.5,566 283.4,628 284.1,690" fill="none" stroke="#2563a8" stroke-width="1.4" opacity="0.5"/>
+<polyline points="292.0,442 291.6,504 285.1,566 284.2,628 284.2,690" fill="none" stroke="#d64545" stroke-width="1.4" opacity="0.5"/>
+<polyline points="319.0,442 316.3,504 288.1,566 284.6,628 284.2,690" fill="none" stroke="#d64545" stroke-width="1.4" opacity="0.5"/>
+<polyline points="346.0,442 337.5,504 290.6,566 284.9,628 284.2,690" fill="none" stroke="#d64545" stroke-width="1.4" opacity="0.5"/>
+<polyline points="373.0,442 354.6,504 292.7,566 285.2,628 284.3,690" fill="none" stroke="#d64545" stroke-width="1.4" opacity="0.5"/>
+<circle cx="157.0" cy="442" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="175.4" cy="504" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="270.7" cy="566" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="282.5" cy="628" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="283.9" cy="690" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="184.0" cy="442" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="192.5" cy="504" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="272.8" cy="566" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="282.7" cy="628" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="284.0" cy="690" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="211.0" cy="442" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="213.7" cy="504" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="275.4" cy="566" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="283.1" cy="628" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="284.0" cy="690" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="238.0" cy="442" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="238.4" cy="504" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="278.5" cy="566" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="283.4" cy="628" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="284.1" cy="690" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<path d="M292.0,435 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M291.6,497 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M285.1,559 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M284.2,621 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M284.2,683 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M319.0,435 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M316.3,497 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M288.1,559 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M284.6,621 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M284.2,683 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M346.0,435 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M337.5,497 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M290.6,559 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M284.9,621 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M284.2,683 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M373.0,435 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M354.6,497 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M292.7,559 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M285.2,621 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M284.3,683 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<text x="130" y="712" font-size="12" fill="#52606d" text-anchor="middle">0 %</text>
+<text x="265.0" y="712" font-size="12" fill="#52606d" text-anchor="middle">50 % malin</text>
+<text x="400" y="712" font-size="12" fill="#52606d" text-anchor="middle">100 %</text>
+<text x="265.0" y="740" font-size="15" fill="#c2500f" text-anchor="middle" font-weight="bold">écart final : 0,1 point</text>
+<text x="265.0" y="762" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">L'entonnoir est fermé</text>
+<text x="265.0" y="781" font-size="13" fill="#1f2933" text-anchor="middle">Même réponse pour tous.</text>
+<text x="630.0" y="398" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="bold">400 epochs</text>
+<text x="630.0" y="417" font-size="13" fill="#52606d" text-anchor="middle">loss 0,69</text>
+<line x1="495" y1="442" x2="765" y2="442" stroke="#cbd2d9" stroke-width="1.5"/>
+<line x1="495" y1="504" x2="765" y2="504" stroke="#cbd2d9" stroke-width="1.5"/>
+<line x1="495" y1="566" x2="765" y2="566" stroke="#cbd2d9" stroke-width="1.5"/>
+<line x1="495" y1="628" x2="765" y2="628" stroke="#cbd2d9" stroke-width="1.5"/>
+<line x1="495" y1="690" x2="765" y2="690" stroke="#cbd2d9" stroke-width="1.5"/>
+<polyline points="522.0,442 525.0,504 630.6,566 653.4,628 629.6,690" fill="none" stroke="#2563a8" stroke-width="1.4" opacity="0.5"/>
+<polyline points="549.0,442 541.8,504 634.9,566 654.5,628 629.8,690" fill="none" stroke="#2563a8" stroke-width="1.4" opacity="0.5"/>
+<polyline points="576.0,442 565.2,504 641.0,566 655.9,628 630.1,690" fill="none" stroke="#2563a8" stroke-width="1.4" opacity="0.5"/>
+<polyline points="603.0,442 595.1,504 648.6,566 657.8,628 630.5,690" fill="none" stroke="#2563a8" stroke-width="1.4" opacity="0.5"/>
+<polyline points="657.0,442 663.3,504 665.4,566 661.8,628 631.4,690" fill="none" stroke="#d64545" stroke-width="1.4" opacity="0.5"/>
+<polyline points="684.0,442 693.4,504 672.5,566 663.5,628 631.8,690" fill="none" stroke="#d64545" stroke-width="1.4" opacity="0.5"/>
+<polyline points="711.0,442 717.2,504 678.0,566 664.8,628 632.1,690" fill="none" stroke="#d64545" stroke-width="1.4" opacity="0.5"/>
+<polyline points="738.0,442 734.3,504 681.8,566 665.7,628 632.3,690" fill="none" stroke="#d64545" stroke-width="1.4" opacity="0.5"/>
+<circle cx="522.0" cy="442" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="525.0" cy="504" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="630.6" cy="566" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="653.4" cy="628" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="629.6" cy="690" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="549.0" cy="442" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="541.8" cy="504" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="634.9" cy="566" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="654.5" cy="628" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="629.8" cy="690" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="576.0" cy="442" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="565.2" cy="504" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="641.0" cy="566" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="655.9" cy="628" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="630.1" cy="690" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="603.0" cy="442" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="595.1" cy="504" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="648.6" cy="566" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="657.8" cy="628" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="630.5" cy="690" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<path d="M657.0,435 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M663.3,497 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M665.4,559 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M661.8,621 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M631.4,683 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M684.0,435 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M693.4,497 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M672.5,559 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M663.5,621 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M631.8,683 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M711.0,435 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M717.2,497 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M678.0,559 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M664.8,621 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M632.1,683 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M738.0,435 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M734.3,497 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M681.8,559 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M665.7,621 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M632.3,683 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<text x="495" y="712" font-size="12" fill="#52606d" text-anchor="middle">0 %</text>
+<text x="630.0" y="712" font-size="12" fill="#52606d" text-anchor="middle">50 % malin</text>
+<text x="765" y="712" font-size="12" fill="#52606d" text-anchor="middle">100 %</text>
+<text x="630.0" y="740" font-size="15" fill="#c2500f" text-anchor="middle" font-weight="bold">écart final : 1,0 point</text>
+<text x="630.0" y="762" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Presque rien ne se voit</text>
+<text x="630.0" y="781" font-size="13" fill="#1f2933" text-anchor="middle">Mais les poids grandissent.</text>
+<text x="995.0" y="398" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="bold">500 epochs</text>
+<text x="995.0" y="417" font-size="13" fill="#52606d" text-anchor="middle">loss 0,67</text>
+<line x1="860" y1="442" x2="1130" y2="442" stroke="#cbd2d9" stroke-width="1.5"/>
+<line x1="860" y1="504" x2="1130" y2="504" stroke="#cbd2d9" stroke-width="1.5"/>
+<line x1="860" y1="566" x2="1130" y2="566" stroke="#cbd2d9" stroke-width="1.5"/>
+<line x1="860" y1="628" x2="1130" y2="628" stroke="#cbd2d9" stroke-width="1.5"/>
+<line x1="860" y1="690" x2="1130" y2="690" stroke="#cbd2d9" stroke-width="1.5"/>
+<polyline points="887.0,442 879.4,504 982.5,566 1013.2,628 992.6,690" fill="none" stroke="#2563a8" stroke-width="1.4" opacity="0.5"/>
+<polyline points="914.0,442 894.3,504 987.8,566 1015.0,628 993.2,690" fill="none" stroke="#2563a8" stroke-width="1.4" opacity="0.5"/>
+<polyline points="941.0,442 917.9,504 996.2,566 1017.9,628 994.1,690" fill="none" stroke="#2563a8" stroke-width="1.4" opacity="0.5"/>
+<polyline points="968.0,442 951.4,504 1008.2,566 1021.9,628 995.5,690" fill="none" stroke="#2563a8" stroke-width="1.4" opacity="0.5"/>
+<polyline points="1022.0,442 1033.6,504 1036.4,566 1031.3,628 998.5,690" fill="none" stroke="#d64545" stroke-width="1.4" opacity="0.5"/>
+<polyline points="1049.0,442 1068.3,504 1047.4,566 1034.8,628 999.7,690" fill="none" stroke="#d64545" stroke-width="1.4" opacity="0.5"/>
+<polyline points="1076.0,442 1093.2,504 1054.7,566 1037.2,628 1000.5,690" fill="none" stroke="#d64545" stroke-width="1.4" opacity="0.5"/>
+<polyline points="1103.0,442 1109.0,504 1059.2,566 1038.6,628 1000.9,690" fill="none" stroke="#d64545" stroke-width="1.4" opacity="0.5"/>
+<circle cx="887.0" cy="442" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="879.4" cy="504" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="982.5" cy="566" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="1013.2" cy="628" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="992.6" cy="690" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="914.0" cy="442" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="894.3" cy="504" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="987.8" cy="566" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="1015.0" cy="628" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="993.2" cy="690" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="941.0" cy="442" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="917.9" cy="504" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="996.2" cy="566" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="1017.9" cy="628" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="994.1" cy="690" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="968.0" cy="442" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="951.4" cy="504" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="1008.2" cy="566" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="1021.9" cy="628" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="995.5" cy="690" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<path d="M1022.0,435 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M1033.6,497 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M1036.4,559 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M1031.3,621 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M998.5,683 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M1049.0,435 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M1068.3,497 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M1047.4,559 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M1034.8,621 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M999.7,683 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M1076.0,435 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M1093.2,497 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M1054.7,559 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M1037.2,621 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M1000.5,683 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M1103.0,435 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M1109.0,497 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M1059.2,559 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M1038.6,621 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M1000.9,683 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<text x="860" y="712" font-size="12" fill="#52606d" text-anchor="middle">0 %</text>
+<text x="995.0" y="712" font-size="12" fill="#52606d" text-anchor="middle">50 % malin</text>
+<text x="1130" y="712" font-size="12" fill="#52606d" text-anchor="middle">100 %</text>
+<text x="995.0" y="740" font-size="15" fill="#c2500f" text-anchor="middle" font-weight="bold">écart final : 3,1 points</text>
+<text x="995.0" y="762" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">L'entonnoir s'entrouvre</text>
+<text x="995.0" y="781" font-size="13" fill="#1f2933" text-anchor="middle">L'écart arrive jusqu'en bas.</text>
+<text x="265.0" y="853" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="bold">600 epochs</text>
+<text x="265.0" y="872" font-size="13" fill="#52606d" text-anchor="middle">loss 0,55</text>
+<line x1="130" y1="897" x2="400" y2="897" stroke="#cbd2d9" stroke-width="1.5"/>
+<text x="30" y="902" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">Entrée</text>
+<line x1="130" y1="959" x2="400" y2="959" stroke="#cbd2d9" stroke-width="1.5"/>
+<text x="30" y="964" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">Couche 1</text>
+<line x1="130" y1="1021" x2="400" y2="1021" stroke="#cbd2d9" stroke-width="1.5"/>
+<text x="30" y="1026" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">Couche 2</text>
+<line x1="130" y1="1083" x2="400" y2="1083" stroke="#cbd2d9" stroke-width="1.5"/>
+<text x="30" y="1088" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">Couche 3</text>
+<line x1="130" y1="1145" x2="400" y2="1145" stroke="#cbd2d9" stroke-width="1.5"/>
+<text x="30" y="1150" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">Prédiction</text>
+<polyline points="157.0,897 136.1,959 207.5,1021 239.4,1083 244.3,1145" fill="none" stroke="#2563a8" stroke-width="1.4" opacity="0.5"/>
+<polyline points="184.0,897 144.6,959 211.8,1021 242.0,1083 245.9,1145" fill="none" stroke="#2563a8" stroke-width="1.4" opacity="0.5"/>
+<polyline points="211.0,897 163.6,959 221.8,1021 248.0,1083 249.6,1145" fill="none" stroke="#2563a8" stroke-width="1.4" opacity="0.5"/>
+<polyline points="238.0,897 200.3,959 242.7,1021 260.6,1083 257.4,1145" fill="none" stroke="#2563a8" stroke-width="1.4" opacity="0.5"/>
+<polyline points="292.0,897 314.8,959 310.1,1021 300.9,1083 282.3,1145" fill="none" stroke="#d64545" stroke-width="1.4" opacity="0.5"/>
+<polyline points="319.0,897 357.7,959 331.6,1021 312.7,1083 289.5,1145" fill="none" stroke="#d64545" stroke-width="1.4" opacity="0.5"/>
+<polyline points="346.0,897 381.2,959 341.8,1021 318.0,1083 292.7,1145" fill="none" stroke="#d64545" stroke-width="1.4" opacity="0.5"/>
+<polyline points="373.0,897 392.1,959 346.2,1021 320.3,1083 294.1,1145" fill="none" stroke="#d64545" stroke-width="1.4" opacity="0.5"/>
+<circle cx="157.0" cy="897" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="136.1" cy="959" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="207.5" cy="1021" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="239.4" cy="1083" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="244.3" cy="1145" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="184.0" cy="897" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="144.6" cy="959" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="211.8" cy="1021" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="242.0" cy="1083" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="245.9" cy="1145" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="211.0" cy="897" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="163.6" cy="959" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="221.8" cy="1021" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="248.0" cy="1083" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="249.6" cy="1145" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="238.0" cy="897" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="200.3" cy="959" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="242.7" cy="1021" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="260.6" cy="1083" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="257.4" cy="1145" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<path d="M292.0,890 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M314.8,952 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M310.1,1014 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M300.9,1076 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M282.3,1138 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M319.0,890 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M357.7,952 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M331.6,1014 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M312.7,1076 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M289.5,1138 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M346.0,890 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M381.2,952 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M341.8,1014 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M318.0,1076 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M292.7,1138 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M373.0,890 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M392.1,952 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M346.2,1014 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M320.3,1076 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M294.1,1138 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<text x="130" y="1167" font-size="12" fill="#52606d" text-anchor="middle">0 %</text>
+<text x="265.0" y="1167" font-size="12" fill="#52606d" text-anchor="middle">50 % malin</text>
+<text x="400" y="1167" font-size="12" fill="#52606d" text-anchor="middle">100 %</text>
+<text x="265.0" y="1195" font-size="15" fill="#2f7d4f" text-anchor="middle" font-weight="bold">écart final : 18 points</text>
+<text x="265.0" y="1217" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Le déclic</text>
+<text x="265.0" y="1236" font-size="13" fill="#1f2933" text-anchor="middle">La sortie distingue les groupes.</text>
+<text x="630.0" y="853" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="bold">700 epochs</text>
+<text x="630.0" y="872" font-size="13" fill="#52606d" text-anchor="middle">loss 0,18</text>
+<line x1="495" y1="897" x2="765" y2="897" stroke="#cbd2d9" stroke-width="1.5"/>
+<line x1="495" y1="959" x2="765" y2="959" stroke="#cbd2d9" stroke-width="1.5"/>
+<line x1="495" y1="1021" x2="765" y2="1021" stroke="#cbd2d9" stroke-width="1.5"/>
+<line x1="495" y1="1083" x2="765" y2="1083" stroke="#cbd2d9" stroke-width="1.5"/>
+<line x1="495" y1="1145" x2="765" y2="1145" stroke="#cbd2d9" stroke-width="1.5"/>
+<polyline points="522.0,897 496.1,959 529.1,1021 536.8,1083 539.9,1145" fill="none" stroke="#2563a8" stroke-width="1.4" opacity="0.5"/>
+<polyline points="549.0,897 499.0,959 530.5,1021 537.6,1083 540.4,1145" fill="none" stroke="#2563a8" stroke-width="1.4" opacity="0.5"/>
+<polyline points="576.0,897 509.7,959 535.8,1021 540.9,1083 542.8,1145" fill="none" stroke="#2563a8" stroke-width="1.4" opacity="0.5"/>
+<polyline points="603.0,897 543.5,959 557.0,1021 556.2,1083 555.1,1145" fill="none" stroke="#2563a8" stroke-width="1.4" opacity="0.5"/>
+<polyline points="657.0,897 700.3,959 701.8,1021 703.3,1083 715.3,1145" fill="none" stroke="#d64545" stroke-width="1.4" opacity="0.5"/>
+<polyline points="684.0,897 744.4,959 728.6,1021 722.2,1083 728.0,1145" fill="none" stroke="#d64545" stroke-width="1.4" opacity="0.5"/>
+<polyline points="711.0,897 759.3,959 735.2,1021 726.0,1083 730.3,1145" fill="none" stroke="#d64545" stroke-width="1.4" opacity="0.5"/>
+<polyline points="738.0,897 763.5,959 736.8,1021 727.0,1083 730.8,1145" fill="none" stroke="#d64545" stroke-width="1.4" opacity="0.5"/>
+<circle cx="522.0" cy="897" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="496.1" cy="959" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="529.1" cy="1021" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="536.8" cy="1083" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="539.9" cy="1145" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="549.0" cy="897" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="499.0" cy="959" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="530.5" cy="1021" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="537.6" cy="1083" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="540.4" cy="1145" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="576.0" cy="897" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="509.7" cy="959" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="535.8" cy="1021" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="540.9" cy="1083" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="542.8" cy="1145" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="603.0" cy="897" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="543.5" cy="959" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="557.0" cy="1021" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="556.2" cy="1083" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="555.1" cy="1145" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<path d="M657.0,890 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M700.3,952 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M701.8,1014 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M703.3,1076 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M715.3,1138 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M684.0,890 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M744.4,952 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M728.6,1014 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M722.2,1076 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M728.0,1138 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M711.0,890 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M759.3,952 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M735.2,1014 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M726.0,1076 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M730.3,1138 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M738.0,890 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M763.5,952 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M736.8,1014 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M727.0,1076 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M730.8,1138 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<text x="495" y="1167" font-size="12" fill="#52606d" text-anchor="middle">0 %</text>
+<text x="630.0" y="1167" font-size="12" fill="#52606d" text-anchor="middle">50 % malin</text>
+<text x="765" y="1167" font-size="12" fill="#52606d" text-anchor="middle">100 %</text>
+<text x="630.0" y="1195" font-size="15" fill="#2f7d4f" text-anchor="middle" font-weight="bold">écart final : 71 points</text>
+<text x="630.0" y="1217" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Les groupes s'éloignent</text>
+<text x="630.0" y="1236" font-size="13" fill="#1f2933" text-anchor="middle">Tous les patients sont bien classés.</text>
+<text x="995.0" y="853" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="bold">1 000 epochs</text>
+<text x="995.0" y="872" font-size="13" fill="#52606d" text-anchor="middle">loss 0,03</text>
+<line x1="860" y1="897" x2="1130" y2="897" stroke="#cbd2d9" stroke-width="1.5"/>
+<line x1="860" y1="959" x2="1130" y2="959" stroke="#cbd2d9" stroke-width="1.5"/>
+<line x1="860" y1="1021" x2="1130" y2="1021" stroke="#cbd2d9" stroke-width="1.5"/>
+<line x1="860" y1="1083" x2="1130" y2="1083" stroke="#cbd2d9" stroke-width="1.5"/>
+<line x1="860" y1="1145" x2="1130" y2="1145" stroke="#cbd2d9" stroke-width="1.5"/>
+<polyline points="887.0,897 860.3,959 879.4,1021 876.1,1083 868.9,1145" fill="none" stroke="#2563a8" stroke-width="1.4" opacity="0.5"/>
+<polyline points="914.0,897 861.7,959 879.9,1021 876.3,1083 869.0,1145" fill="none" stroke="#2563a8" stroke-width="1.4" opacity="0.5"/>
+<polyline points="941.0,897 868.5,959 882.5,1021 877.3,1083 869.2,1145" fill="none" stroke="#2563a8" stroke-width="1.4" opacity="0.5"/>
+<polyline points="968.0,897 898.5,959 898.1,1021 884.3,1083 871.3,1145" fill="none" stroke="#2563a8" stroke-width="1.4" opacity="0.5"/>
+<polyline points="1022.0,897 1079.2,959 1089.9,1021 1103.8,1083 1121.6,1145" fill="none" stroke="#d64545" stroke-width="1.4" opacity="0.5"/>
+<polyline points="1049.0,897 1118.3,959 1109.8,1021 1113.0,1083 1123.6,1145" fill="none" stroke="#d64545" stroke-width="1.4" opacity="0.5"/>
+<polyline points="1076.0,897 1127.6,959 1113.0,1021 1114.2,1083 1123.8,1145" fill="none" stroke="#d64545" stroke-width="1.4" opacity="0.5"/>
+<polyline points="1103.0,897 1129.5,959 1113.5,1021 1114.4,1083 1123.8,1145" fill="none" stroke="#d64545" stroke-width="1.4" opacity="0.5"/>
+<circle cx="887.0" cy="897" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="860.3" cy="959" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="879.4" cy="1021" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="876.1" cy="1083" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="868.9" cy="1145" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="914.0" cy="897" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="861.7" cy="959" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="879.9" cy="1021" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="876.3" cy="1083" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="869.0" cy="1145" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="941.0" cy="897" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="868.5" cy="959" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="882.5" cy="1021" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="877.3" cy="1083" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="869.2" cy="1145" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="968.0" cy="897" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="898.5" cy="959" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="898.1" cy="1021" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="884.3" cy="1083" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<circle cx="871.3" cy="1145" r="6" fill="#2563a8" stroke="#fff" stroke-width="1"/>
+<path d="M1022.0,890 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M1079.2,952 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M1089.9,1014 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M1103.8,1076 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M1121.6,1138 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M1049.0,890 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M1118.3,952 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M1109.8,1014 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M1113.0,1076 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M1123.6,1138 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M1076.0,890 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M1127.6,952 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M1113.0,1014 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M1114.2,1076 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M1123.8,1138 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M1103.0,890 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M1129.5,952 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M1113.5,1014 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M1114.4,1076 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<path d="M1123.8,1138 l7,13 h-14 z" fill="#d64545" stroke="#fff" stroke-width="1"/>
+<text x="860" y="1167" font-size="12" fill="#52606d" text-anchor="middle">0 %</text>
+<text x="995.0" y="1167" font-size="12" fill="#52606d" text-anchor="middle">50 % malin</text>
+<text x="1130" y="1167" font-size="12" fill="#52606d" text-anchor="middle">100 %</text>
+<text x="995.0" y="1195" font-size="15" fill="#2f7d4f" text-anchor="middle" font-weight="bold">écart final : 94 points</text>
+<text x="995.0" y="1217" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">L'entonnoir est ouvert</text>
+<text x="995.0" y="1236" font-size="13" fill="#1f2933" text-anchor="middle">Réponses nettes et sûres.</text>
+<text x="600" y="1312" font-size="13" fill="#7b8794" text-anchor="middle">Vrai entraînement d'un réseau miniature : 8 patients simulés, 1 neurone par couche, 3 couches cachées, sigmoïde, η = 0,5.</text>
+</svg>
