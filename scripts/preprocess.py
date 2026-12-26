@@ -76,18 +76,32 @@ def save(df: pd.DataFrame, path: Path) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="...")
     parser.add_argument("--dataset", type=Path, default=ROOT / "data/data.csv")
-    parser.add_argument("--output", type=Path, default=ROOT / "output")
+    parser.add_argument("--output", type=Path, default=ROOT / "output/datasets",
+                        help="dossier parent : chaque decoupage va dans un sous-dossier date")
     parser.add_argument("--train-ratio", type=float, default=0.8)
+    parser.add_argument("--seed", type=int, help="graine du melange (meme graine -> meme decoupage) ; "
+                        "aleatoire si absente")
     args = parser.parse_args()
     try:
         df = load_dataset(args.dataset)
         df = clean(df)
+        seed = args.seed if args.seed is not None else random.randrange(2**31)
+        df = shuffle(df, seed)
         tf, vf = split(df, args.train_ratio)
         tmean, tstd = fit_scaler(tf.iloc[:, 1:])
         tf = pd.concat([tf.iloc[:, :1], transform(tf.iloc[:, 1:], tmean, tstd)], axis=1)
         vf = pd.concat([vf.iloc[:, :1], transform(vf.iloc[:, 1:], tmean, tstd)], axis=1)
-        save(tf, args.output / f"training_data_{datetime.now().strftime("%Y%m%d-%H%M%S")}.csv")
-        save(vf, args.output / f"validation_data_{datetime.now().strftime("%Y%m%d-%H%M%S")}.csv")
+        # output/datasets/<date>/training.csv + validation.csv : les deux fichiers restent ensemble
+        folder = args.output / datetime.now().strftime("%Y%m%d-%H%M%S")
+        for i in range(2, 100):                 # deux decoupages dans la meme seconde
+            if not folder.exists():
+                break
+            folder = folder.with_name(f"{folder.name.split('_')[0]}_{i}")
+        save(tf, folder / "training.csv")
+        save(vf, folder / "validation.csv")
+        # la graine permet de refaire exactement ce decoupage : --seed <graine>
+        (folder / "seed.txt").write_text(f"{seed}\n")
+        print(f"seed {seed} -> {folder}/ (training.csv, validation.csv)")
 
     except FileNotFoundError as e:
         print(f"error: file not found: {e.filename}", file=sys.stderr)

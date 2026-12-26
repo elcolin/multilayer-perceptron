@@ -2,12 +2,169 @@
 
 Réseau de neurones (perceptron multicouche) qui classe une tumeur comme **bénigne** (`B`) ou **maligne** (`M`) à partir de 30 caractéristiques (`data/data.csv`).
 
+## Utilisation
+
+### En bref
+
+```bash
+make venv                                 # environnement Python (une seule fois)
+.venv/bin/python scripts/preprocess.py    # découpe et normalise data/data.csv dans output/datasets/
+make train                                # compile, entraîne et affiche les courbes en direct
+```
+
+### 1. Préparer les données
+
+```bash
+.venv/bin/python scripts/preprocess.py [--dataset data/data.csv] [--output output/datasets] [--train-ratio 0.8] [--seed N]
+```
+
+Crée un dossier par découpage, `output/datasets/<date>/`, avec `training.csv`, `validation.csv` et `seed.txt`
+(label en première colonne, puis les 30 features normalisées en z-score avec la moyenne et l'écart type
+du jeu d'entraînement). Les lignes sont mélangées avant le découpage : sans `--seed`, la graine est tirée
+au hasard et affichée, pour pouvoir refaire le même découpage.
+
+### 2. Entraîner
+
+Le plus simple, avec `make` :
+
+| Commande | Effet |
+|---|---|
+| `make train` | entraîne 100 epochs sur les derniers CSV de `output/`, affiche les epochs dans le terminal et les courbes en direct |
+| `make train EPOCHS=500` | choisit le nombre d'epochs |
+| `make train EPOCHS=0` | sans limite : fermer la fenêtre (ou Ctrl-C) pour arrêter |
+| `make train LAYERS="32 16 8"` | couches cachées : une valeur par couche (défaut : `24 24`) |
+| `make train SEED=42` | graine de l'initialisation des poids (défaut : aléatoire ; la graine tirée est affichée et archivée) |
+| `make train DATA=output/datasets/<date>` | un autre découpage que le plus récent (ou `TRAIN=... VALID=...`) |
+
+La sortie de `make train` est aussi enregistrée dans `output/metrics.csv`, que l'on peut revoir ensuite :
+
+| Commande | Effet |
+|---|---|
+| `make plot` | image fixe du dernier entraînement |
+| `make replay` | rejoue le dernier entraînement en animation |
+| `make replay SAVE=entrainement.mp4` | exporte l'animation (`.mp4` ou `.gif`, environ 1 min de rendu) |
+
+### Historique et comparaison de modèles
+
+Chaque entraînement est archivé dans `output/history/<date>_<couches>.csv` : la configuration
+(fichiers, architecture, `eta`, nombre d'epochs) en commentaires, puis les métriques de chaque epoch.
+Les lignes sont écrites au fil de l'eau, donc un run interrompu (Ctrl-C) garde ses mesures.
+
+| Commande | Effet |
+|---|---|
+| `make history` | tableau de tous les runs : nombre de couches cachées, neurones par couche, `eta`, epochs, meilleur coût, précision finale |
+| `make history SORT=loss` | du meilleur au moins bon |
+| `make compare` | superpose les courbes des 4 derniers runs (`N=6` pour en prendre plus, 8 au maximum) |
+| `make compare RUNS="output/history/a.csv output/history/b.csv"` | compare des runs précis |
+| `make compare SAVE=comparaison.png` | enregistre l'image |
+
+Sur le graphique de comparaison, chaque run a sa couleur : trait plein pour la validation, pointillés
+pour l'entraînement. Un tableau en haut récapitule les runs (dont le nombre de couches
+cachées et les neurones de chacune) et marque le meilleur (plus faible coût de validation).
+
+Dans la fenêtre, l'interrupteur à gauche de chaque run masque ou réaffiche ses courbes (validation et
+entraînement) ; les axes s'ajustent aux courbes visibles. Une image enregistrée avec `SAVE` les montre toutes.
+
+Exemple pour comparer des architectures :
+
+```bash
+make train LAYERS="8" EPOCHS=1500
+make train LAYERS="24 24" EPOCHS=1500
+make train LAYERS="32 16 8" EPOCHS=1500
+make compare N=3
+```
+
+À la main :
+
+```bash
+make
+./mlp <training.csv> [--validation <validation.csv>] [-e | --epochs N] [-l | --layer N ...]
+```
+
+| Option | Défaut | Effet |
+|---|---|---|
+| `<training.csv>` | — | CSV d'entraînement ; le nombre de features est lu dans le fichier |
+| `--validation` | aucun | CSV de validation ; ajoute `val_loss` et `val_acc` à chaque epoch |
+| `-e`, `--epochs` | 100 | nombre d'epochs, `0` = sans limite |
+| `-l`, `--layer` | `24 24` | neurones de chaque couche cachée, une valeur par couche : `--layer 32 16 8` ; à placer après le fichier d'entraînement |
+| `-s`, `--seed` | aléatoire | graine de l'initialisation des poids : même graine, même run |
+| `--history DIR` | `output/history` | dossier où archiver le run |
+| `--no-history` | | n'archive pas le run |
+| `--color` | auto | force les couleurs même hors d'un terminal |
+
+Sortie :
+
+```
+x_train shape : (455, 30)   B 290 · M 165
+x_valid shape : (114, 30)   B 67 · M 47
+network       : 30 → 24 → 24 → 2   sigmoid · softmax · eta 0.0100
+
+epoch 001/100 - loss: 0.7787 - acc: 0.3626 - val_loss: 0.7516 - val_acc: 0.4123
+...
+epoch 100/100 - loss: 0.6176 - acc: 0.6374 - val_loss: 0.6456 - val_acc: 0.5877
+
+✔ best val_loss 0.6456 at epoch 100  (val_acc 58.77 %)
+```
+
+Dans un terminal, la sortie est en couleur : `val_loss` passe en vert quand elle bat son record
+et en jaune quand elle remonte. `--color` force les couleurs (utilisé par `make train`, dont la sortie
+passe par un pipe), et la variable `NO_COLOR` les désactive.
+
+### 3. Visualiser
+
+`scripts/plot.py` lit la sortie de `./mlp` (fichier, ou entrée standard avec `-`) et trace la loss
+et la précision (`acc`) d'entraînement et de validation.
+
+```bash
+# en direct, pendant l'entraînement
+./mlp <training.csv> --validation <validation.csv> | .venv/bin/python scripts/plot.py - --live
+
+# plusieurs fichiers : comparaison des runs sur les mêmes graphiques
+.venv/bin/python scripts/plot.py output/history/<run1>.csv output/history/<run2>.csv
+
+# après coup, depuis un fichier
+./mlp <training.csv> --validation <validation.csv> > output/metrics.csv
+make plot                                                  # lit output/metrics.csv
+.venv/bin/python scripts/plot.py output/metrics.csv --save courbes.png
+
+# en animation : rejoue l'entraînement, à l'écran ou exporté (environ 1 min de rendu)
+.venv/bin/python scripts/plot.py output/metrics.csv --animate
+.venv/bin/python scripts/plot.py output/metrics.csv --animate --save entrainement.gif
+```
+
+| Option | Effet |
+|---|---|
+| `-` | lit l'entrée standard au lieu d'un fichier |
+| `--live` | redessine à chaque epoch (avec `-` uniquement) |
+| `--refresh S` | intervalle de rafraîchissement en mode live (0.2 s par défaut) |
+| `--save fichier.png` | enregistre l'image au lieu d'ouvrir une fenêtre |
+| `--theme light` | thème clair (sombre par défaut) |
+| `--animate` | rejoue un entraînement terminé en animation ; avec `--save x.gif` ou `x.mp4`, l'exporte |
+| `--duration S`, `--fps N` | durée (6 s) et images par seconde (24) de l'animation |
+
+### Tests
+
+```bash
+make test        # C++ (doctest) + Python (pytest)
+make test_cpp
+make test_py
+./mlp_tests -tc="Layer backward"    # un seul test C++ (après make test_cpp)
+```
+
+### Nettoyage
+
+```bash
+make clean       # objets
+make fclean      # objets + binaires
+make vclean      # environnement Python
+```
+
 ## Architecture
 
 ![Architecture du MLP](docs/images/mlp_architecture.png)
 
 - **Entrée** : 30 features
-- **Couches cachées** : 2 × 24 neurones, activation sigmoïde
+- **Couches cachées** : 2 × 24 neurones par défaut (réglable avec `--layer`), activation sigmoïde
 - **Sortie** : 2 neurones, activation softmax → `P(Bénin)` et `P(Malin)`, dont la somme vaut 1
 - **Initialisation des poids** : Xavier (Glorot), biais à 0
 
