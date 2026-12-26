@@ -1,4 +1,4 @@
-"""Trace les courbes d'apprentissage (cout et precision) a partir des metriques d'entrainement.
+"""Trace les courbes d'apprentissage (cout et accuracy) a partir des metriques d'entrainement.
 
 Deux formats acceptes, une ligne par epoch :
   - la sortie de ./mlp (les autres lignes sont ignorees) :
@@ -6,7 +6,7 @@ Deux formats acceptes, une ligne par epoch :
     cles reconnues : loss, val_loss, acc / accuracy, val_acc / val_accuracy
   - un CSV avec en-tete, dont seule la colonne `epoch` est obligatoire :
         epoch,train_loss,val_loss,train_accuracy,val_accuracy
-(precision entre 0 et 1)
+(accuracy entre 0 et 1)
 
 La source est un fichier ou l'entree standard ("-") :
     ./mlp train.csv | python scripts/plot.py -
@@ -401,13 +401,13 @@ def tiles_content(df: pd.DataFrame, info: dict[str, str],
         sizes = " · ".join(f"{info[k]} {name}" for k, name in (("x_train", "train"), ("x_valid", "valid"))
                            if k in info)
         tiles.append(("Réseau", info["network"], sizes, None))
-    for split in ("val", "train"):              # la precision la plus parlante : la validation
+    for split in ("val", "train"):              # l'accuracy la plus parlante : la validation
         col = f"{split}_accuracy"
         if col in df.columns and pd.notna(last[col]):
             other = "train" if split == "val" else "val"
             hint = f"{SPLITS[other].lower()} {last[f'{other}_accuracy']:.1%}" \
                 if f"{other}_accuracy" in df.columns else ""
-            tiles.append((f"Précision {SPLITS[split].lower()}", f"{last[col]:.1%}", hint, theme[split]))
+            tiles.append((f"Accuracy {SPLITS[split].lower()}", f"{last[col]:.1%}", hint, theme[split]))
             break
     if best:
         split, row = best
@@ -461,7 +461,7 @@ def render(fig: Figure, df: pd.DataFrame, info: dict[str, str], limits: Limits |
 
     metrics = metrics_in(df)
     chart_size = (width / len(metrics), row_h * 4 / (TILES_RATIO + 4))
-    titles = {"loss": "Coût moyen (entropie croisée)", "accuracy": "Précision"}
+    titles = {"loss": "Coût moyen (entropie croisée)", "accuracy": "Accuracy"}
     for i, (sub, metric) in enumerate(zip(np.atleast_1d(bottom.subfigures(1, len(metrics))), metrics)):
         card(sub, *chart_size)
         ax = sub.subplots()
@@ -784,7 +784,7 @@ def render_table(sub: SubFigure, size: tuple[float, float], runs: list[Run],
     card(sub, *size)
     cols = [(0.035, "RUN"), (0.145, "COUCHES CACHÉES"), (0.255, "NEURONES PAR COUCHE"), (0.43, "ETA"),
             (0.485, "SEED"), (0.575, "EPOCHS"), (0.645, "MEILLEUR COÛT"), (0.755, "À L'EPOCH"),
-            (0.83, "PRÉCISION FINALE"), (0.94, "")]
+            (0.83, "ACCURACY FINALE"), (0.94, "")]
     scores = []
     for _, df, _ in runs:
         loss = primary(df, "loss")
@@ -895,7 +895,7 @@ def draw_compare(ax: Axes, runs: list[Run], metric: str, visible: list[bool], ke
         line.curve = (i, name, main_col.split("_")[0])
         if pt := last_point(df, main_col):
             ends.append((color, *pt))
-    style(ax, {"loss": "Coût moyen (entropie croisée)", "accuracy": "Précision"}[metric])
+    style(ax, {"loss": "Coût moyen (entropie croisée)", "accuracy": "Accuracy"}[metric])
     if metric == "loss":
         ax.set_ylim(bottom=0)
     else:

@@ -66,7 +66,7 @@ Les lignes sont écrites au fil de l'eau, donc un run interrompu (Ctrl-C) garde 
 
 | Commande | Effet |
 |---|---|
-| `make history` | tableau de tous les runs : nombre de couches cachées, neurones par couche, `eta`, epochs, meilleur coût, précision finale |
+| `make history` | tableau de tous les runs : nombre de couches cachées, neurones par couche, `eta`, epochs, meilleur coût, accuracy finale |
 | `make history SORT=loss` | du meilleur au moins bon |
 | `make compare` | superpose les courbes des 4 derniers runs (`N=6` pour en prendre plus, 8 au maximum) |
 | `make compare RUNS="output/history/a.csv output/history/b.csv"` | compare des runs précis |
@@ -145,7 +145,7 @@ passe par un pipe), et la variable `NO_COLOR` les désactive.
 ### 3. Visualiser
 
 `scripts/plot.py` lit la sortie de `./mlp` (fichier, ou entrée standard avec `-`) et trace la loss
-et la précision (`acc`) d'entraînement et de validation.
+et l'[accuracy](#accuracy) (`acc`) d'entraînement et de validation.
 
 ```bash
 # en direct, pendant l'entraînement
@@ -345,6 +345,25 @@ Combinée à softmax, sa dérivée par rapport aux scores $z_k$ de la couche de 
 $$
 \frac{\partial L}{\partial z_k} = p_k - y_k
 $$
+
+### Accuracy
+
+Part des tumeurs bien classées, entre 0 et 1. Elle sert à suivre l'entraînement (`acc` et `val_acc`), mais le réseau ne l'optimise pas directement : il minimise la loss.
+
+$$
+\text{accuracy} = \frac{\text{nombre de tumeurs bien classées}}{\text{nombre total de tumeurs}} = \frac{VP + VN}{VP + VN + FP + FN}
+$$
+
+La classe prédite est celle qui a la plus grande probabilité, donc « malin » si $P(\text{Malin}) > 0.5$.
+
+| | Prédit malin | Prédit bénin |
+|---|---|---|
+| **Vraiment malin** | $VP$ (vrai positif) | $FN$ (faux négatif) |
+| **Vraiment bénin** | $FP$ (faux positif) | $VN$ (vrai négatif) |
+
+À ne pas confondre avec la **precision**, $\frac{VP}{VP + FP}$ : la part de vrais malins parmi les tumeurs prédites malignes. Elle n'est pas calculée ici.
+
+L'accuracy se compare toujours à la proportion des classes : avec 67 bénins sur 114 tumeurs de validation, un réseau qui répond toujours « bénin » obtient déjà $\frac{67}{114} \approx 0.588$.
 
 ## Todo
 

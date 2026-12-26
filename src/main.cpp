@@ -25,7 +25,7 @@ static bool isCorrect(const std::vector<double>& probs, std::size_t label)
     return static_cast<std::size_t>(best) == label;
 }
 
-// Loss et precision sur un jeu de donnees, sans backward : les poids ne bougent pas.
+// Loss et accuracy sur un jeu de donnees, sans backward : les poids ne bougent pas.
 static Metrics evaluate(Network& net, const Dataset& data)
 {
     double      loss    = 0.0;

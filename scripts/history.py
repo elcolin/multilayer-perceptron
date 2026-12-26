@@ -69,7 +69,7 @@ def main() -> None:
     def paint(code: str, s: str) -> str:
         return f"\033[{code}m{s}\033[0m" if color else s
 
-    header = ["date", "couches cachées", "neurones", "eta", "seed", "epochs", "meilleur coût", "epoch", "précision", "fichier"]
+    header = ["date", "couches cachées", "neurones", "eta", "seed", "epochs", "meilleur coût", "epoch", "accuracy", "fichier"]
     table = [[r["date"], r["layers"], r["neurons"], r["eta"], r["seed"], r["epochs"],
               f"{r['best']:.4f}" + ("" if r["split"] == "val" else " (train)"),
               r["best_epoch"], f"{r['acc']:.1%}" if r["acc"] is not None else "—",
