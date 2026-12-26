@@ -4,7 +4,7 @@
 #include "history.hpp"
 #include "metrics.hpp"
 #include "model.hpp"
-#include "network.hpp"
+#include "nn/network.hpp"
 
 #include <algorithm>
 #include <csignal>

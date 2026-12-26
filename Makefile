@@ -8,7 +8,8 @@ NAME		:= mlp
 
 CXX			:= c++
 CXXFLAGS	:= -Wall -Wextra -Werror -std=c++17
-CPPFLAGS	:= -Iinclude
+# -isystem : pas d'avertissements (donc pas de -Werror) pour le code externe
+CPPFLAGS	:= -Iinclude -isystem third_party
 DEPFLAGS	:= -MMD -MP
 
 SRC_DIR		:= src
@@ -26,7 +27,7 @@ TEST_NAME	:= mlp_tests
 TEST_DIR	:= tests/cpp
 TEST_OBJ_DIR:= $(OBJ_DIR)/tests
 
-DOCTEST		:= include/doctest.h
+DOCTEST		:= third_party/doctest.h
 DOCTEST_URL	:= https://raw.githubusercontent.com/doctest/doctest/v2.4.11/doctest/doctest.h
 
 TEST_SRCS	:= $(wildcard $(TEST_DIR)/*.cpp)
@@ -112,6 +113,7 @@ $(TEST_OBJ_DIR)/%.o: $(TEST_DIR)/%.cpp | $(DOCTEST)
 
 # doctest single header, fetched once
 $(DOCTEST):
+	@mkdir -p $(dir $@)
 	@curl -fsSL $(DOCTEST_URL) -o $@
 	@printf "$(GREEN)✔ doctest downloaded$(RESET)\n"
 

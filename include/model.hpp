@@ -1,6 +1,6 @@
 #pragma once
 
-#include "network.hpp"
+#include "nn/network.hpp"
 
 #include <cstddef>
 #include <ctime>

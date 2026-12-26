@@ -1,6 +1,6 @@
 #include "doctest.h"
-#include "activation.hpp"
-#include "loss.hpp"
+#include "nn/activation.hpp"
+#include "nn/loss.hpp"
 
 #include <cmath>
 #include <vector>

@@ -1,5 +1,5 @@
 #include "doctest.h"
-#include "activation.hpp"
+#include "nn/activation.hpp"
 
 using doctest::Approx;
 

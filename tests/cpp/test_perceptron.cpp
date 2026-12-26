@@ -1,5 +1,5 @@
 #include "doctest.h"
-#include "perceptron.hpp"
+#include "nn/perceptron.hpp"
 
 TEST_CASE("Constructor")
 {

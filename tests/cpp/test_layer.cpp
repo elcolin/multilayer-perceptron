@@ -1,5 +1,5 @@
 #include "doctest.h"
-#include "layer.hpp"
+#include "nn/layer.hpp"
 
 #include <cmath>
 #include <random>

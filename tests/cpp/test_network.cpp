@@ -1,5 +1,5 @@
 #include "doctest.h"
-#include "network.hpp"
+#include "nn/network.hpp"
 
 #include <cstddef>
 #include <random>
