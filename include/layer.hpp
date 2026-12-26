@@ -9,7 +9,7 @@ class Layer
 {
     private:
         std::vector<Perceptron<Activation>> _neurons;
-        std::vector<double>                 _input;;
+        std::vector<double>                 _input;
         const std::size_t                   _nIn;
     public:
         Layer(const std::size_t nIn, const std::size_t nOut, std::mt19937& rng) : _nIn(nIn)
@@ -29,11 +29,15 @@ class Layer
                 out.push_back(neuron.forward(x));
             return out;
         };
-        std::vector<double> backward(std::vector<double> grad)
+        // outputGrad : dL/d(sorties de la couche), un par neurone
+        // retour     : dL/d(entrees de la couche), l'outputGrad de la couche precedente
+        std::vector<double> backward(const std::vector<double>& outputGrad)
         {
+            if (outputGrad.size() != _neurons.size())
+                throw std::invalid_argument("Layer::backward: wrong size gradient");
             std::vector<double> inputGrad(_nIn, 0.0);
             for (size_t i = 0; i < _neurons.size(); i++)
-                _neurons[i].backward(grad[i], inputGrad, _input);
+                _neurons[i].backward(outputGrad[i], inputGrad, _input);
             return inputGrad;
         };
         void update(double const eta)

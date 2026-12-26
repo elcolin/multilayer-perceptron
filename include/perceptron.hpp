@@ -17,11 +17,11 @@ class Perceptron
         double                  _z;
 
     public:
-        explicit Perceptron(std::vector<double> weights) : _weights(std::move(weights)), _bias(0.0) 
+        explicit Perceptron(std::vector<double> weights)
+            : _weights(std::move(weights)), _gradWeights(_weights.size(), 0.0), _bias(0.0)
         {
             if (_weights.empty())
                 throw std::invalid_argument("Perceptron::Perceptron: number of inputs can't be null");
-            _gradWeights.reserve(weights.size());
         }
 
         double forward(const std::vector<double>& x)
@@ -33,9 +33,15 @@ class Perceptron
             _z = std::inner_product(x.begin(), x.end(), _weights.begin(), _bias);
             return Activation{}.apply(_z);
         };
-        void backward(double grad, std::vector<double> &inputGrad, std::vector<double> const &input)
+        // Convention : un gradient porte le nom de ce par rapport a quoi on derive.
+        // outputGrad -> dL/d(sortie du neurone), recu de la couche suivante
+        //               (contient deja toute la chaine depuis la loss)
+        // inputGrad  -> dL/d(entrees), on y accumule notre part ; ce sera
+        //               l'outputGrad de la couche precedente
+        // input      -> les x vus au dernier forward (dL/dw = delta * x)
+        void backward(double outputGrad, std::vector<double>& inputGrad, const std::vector<double>& input)
         {
-            const double delta = grad * Activation::derivative(_z);
+            const double delta = outputGrad * Activation::derivative(_z);
             for (size_t i = 0; i < input.size(); ++i)
             {
                 _gradWeights[i] += delta * input[i];
@@ -51,5 +57,6 @@ class Perceptron
                 _gradWeights[i] = 0;
             }
             _bias = _bias - eta * _gradBias;
+            _gradBias = 0;
         };
 };
