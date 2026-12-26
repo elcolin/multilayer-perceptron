@@ -30,5 +30,11 @@ class Network {
             for (auto it = _hidden.rbegin(); it != _hidden.rend(); ++it)
                 grad = it->backward(grad);
         }
+        void update(const double eta)
+        {
+            _output.update(eta);
+            for (auto it = _hidden.begin(); it != _hidden.end(); it++)
+                it->update(eta);
+        }
 
 };

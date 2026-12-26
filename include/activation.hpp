@@ -11,7 +11,11 @@
 struct Linear
 {
     static double apply(double z) { return z; };
-    static double derivative(double) { return 1.0; };
+    static double derivative(double z) 
+    {
+        (void) z;
+        return 1;
+    };
 };
 
 struct Sigmoid

@@ -23,6 +23,27 @@ Trois réseaux entraînés sur des données **simulées** à 2 mesures, où une 
 
 L'entraînement améliore donc le réseau, mais seulement dans les limites de son architecture. Les scores affichés sont calculés sur les données d'entraînement.
 
+### Pourquoi plus de couches ralentissent le départ ?
+
+![Écart entre les patients, couche par couche, à six moments de l'entraînement](docs/images/ecrasement_couches_etapes.svg)
+
+Pour classer deux patients, la sortie doit recevoir une **différence** entre eux. Avant l'entraînement, chaque couche réduit cette différence :
+
+- **Petits poids** : Xavier tire ceux de la 2ᵉ couche cachée entre -0.35 et +0.35, ce qui rapproche les valeurs
+- **Sigmoïde** : sa pente vaut au maximum 0.25, elle divise donc l'écart au moins par 4
+
+Le réseau donne alors presque la même réponse à tous les patients. L'erreur rétrécit elle aussi en remontant les couches, donc les premières corrections sont petites. L'écart n'est pas perdu : l'entraînement augmente les poids utiles jusqu'à ce qu'il atteigne la sortie, puis la loss chute rapidement.
+
+Commencer avec de grands poids ne réglerait pas le problème : la sigmoïde **saturerait**, et le gradient serait presque nul.
+
+| Couches cachées | Epochs pour une loss < 0.1 |
+|---|---|
+| 1 | ≈ 350 |
+| 2 | ≈ 525 |
+| 3 | ≈ 1 400 |
+
+Mesures sur des données **simulées** à 2 mesures (200 points, 8 neurones par couche, $\eta = 0.5$), médiane sur 10 initialisations. L'image montre un réseau encore plus petit : 8 patients, 3 couches cachées de 1 neurone.
+
 ## Formules
 
 ### Normalisation des entrées (z-score)
@@ -143,5 +164,5 @@ $$
 - [X] Implémenter la loss
 - [X] Implémenter le calcul de la dérivée
 - [X] Implementer softmax
-- [ ] Implementer la backpropagation
+- [x] Implementer la backpropagation
 - [ ] Implementer les plots

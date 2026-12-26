@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1300" width="1200" height="1300" font-family="'DejaVu Sans', Arial, sans-serif" font-size="16" fill="#1f2933" text-anchor="middle">
+<title>Comparaison de structure : MLP de ce projet vs LLM (Transformer décodeur)</title>
+<defs>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563a8"/></marker>
+<marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2500f"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f7d4f"/></marker>
+</defs>
+<rect width="1200" height="1300" rx="12" fill="#ffffff"/>
+
+<!-- Titre -->
+<text x="600" y="44" font-size="26" font-weight="bold">Ce MLP vs un LLM : même famille, autre échelle</text>
+<text x="600" y="74" font-size="16" fill="#2f7d4f">En vert : les briques communes aux deux architectures</text>
+
+<!-- En-têtes de colonnes -->
+<text x="280" y="116" font-size="20" font-weight="bold" fill="#2563a8">MLP de ce projet</text>
+<text x="890" y="116" font-size="20" font-weight="bold" fill="#c2500f">LLM (Transformer décodeur, type GPT)</text>
+
+<!-- ===================== COLONNE GAUCHE : MLP ===================== -->
+<!-- Entrée -->
+<rect x="110" y="135" width="340" height="56" rx="8" fill="#e6f0fa" stroke="#2563a8" stroke-width="2"/>
+<text x="280" y="158" font-weight="bold">Entrée : 30 features</text>
+<text x="280" y="180" font-size="14">1 tumeur = 1 vecteur de réels (z-score)</text>
+
+<line x1="280" y1="191" x2="280" y2="552" stroke="#2563a8" stroke-width="2" marker-end="url(#b)"/>
+
+<!-- Ce qui n'existe pas dans le MLP -->
+<g text-anchor="start" font-size="13" fill="#7b8794">
+<text x="296" y="250" font-weight="bold">pas d'embedding :</text>
+<text x="296" y="268">les entrées sont déjà des nombres</text>
+<text x="296" y="356" font-weight="bold">pas de LayerNorm :</text>
+<text x="296" y="374">le z-score est fait une fois, à l'entrée</text>
+<text x="296" y="420" font-weight="bold">pas d'attention :</text>
+<text x="296" y="438">chaque tumeur est traitée seule</text>
+<text x="296" y="702" font-weight="bold">pas de connexion résiduelle,</text>
+<text x="296" y="720">pas de répétition en blocs</text>
+</g>
+
+<!-- Couches cachées -->
+<rect x="110" y="555" width="340" height="92" rx="8" fill="#e8f5ec" stroke="#2f7d4f" stroke-width="2.5"/>
+<text x="280" y="577" font-weight="bold" fill="#2f7d4f">Couches cachées</text>
+<rect x="135" y="587" width="290" height="24" rx="5" fill="#ffffff" stroke="#2f7d4f" stroke-width="1.2"/>
+<text x="280" y="604" font-size="14">Dense 30 → 24 + sigmoïde</text>
+<rect x="135" y="617" width="290" height="24" rx="5" fill="#ffffff" stroke="#2f7d4f" stroke-width="1.2"/>
+<text x="280" y="634" font-size="14">Dense 24 → 24 + sigmoïde</text>
+
+<line x1="280" y1="647" x2="280" y2="777" stroke="#2563a8" stroke-width="2" marker-end="url(#b)"/>
+
+<!-- Sortie -->
+<rect x="110" y="780" width="340" height="62" rx="8" fill="#e8f5ec" stroke="#2f7d4f" stroke-width="2.5"/>
+<text x="280" y="806" font-weight="bold">Dense 24 → 2 + softmax</text>
+<text x="280" y="829" font-size="14">P(Bénin), P(Malin) : 2 classes</text>
+
+<line x1="280" y1="842" x2="280" y2="867" stroke="#2563a8" stroke-width="2" marker-end="url(#b)"/>
+
+<!-- Loss -->
+<rect x="110" y="870" width="340" height="56" rx="8" fill="#e8f5ec" stroke="#2f7d4f" stroke-width="2.5"/>
+<text x="280" y="893" font-weight="bold">Loss : log loss</text>
+<text x="280" y="915" font-size="14">−log P(vraie classe)</text>
+
+<!-- Paramètres -->
+<text x="280" y="975" font-size="24" font-weight="bold" fill="#2563a8">1 394 paramètres</text>
+<text x="280" y="999" font-size="14" fill="#52606d">744 + 600 + 50 (poids + biais)</text>
+
+<!-- ===================== COLONNE DROITE : LLM ===================== -->
+<!-- Texte + tokenizer -->
+<rect x="720" y="135" width="340" height="56" rx="8" fill="#fdf0e6" stroke="#c2500f" stroke-width="2"/>
+<text x="890" y="158" font-weight="bold">Texte → tokenizer</text>
+<text x="890" y="180" font-size="14">« Le chat dort » → [412, 9031, 2277]</text>
+
+<line x1="890" y1="191" x2="890" y2="222" stroke="#c2500f" stroke-width="2" marker-end="url(#o)"/>
+
+<!-- Embedding -->
+<rect x="720" y="225" width="340" height="56" rx="8" fill="#fdf0e6" stroke="#c2500f" stroke-width="2"/>
+<text x="890" y="248" font-weight="bold">Embedding + position</text>
+<text x="890" y="270" font-size="14">chaque token → vecteur de d nombres</text>
+
+<!-- Bloc Transformer -->
+<rect x="650" y="305" width="480" height="395" rx="12" fill="#fffaf5" stroke="#c2500f" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="666" y="328" text-anchor="start" font-size="16" font-weight="bold" fill="#c2500f">Bloc Transformer × N</text>
+<text x="1116" y="328" text-anchor="end" font-size="13" fill="#c2500f">N = 12 (GPT-2) … 100+</text>
+
+<line x1="890" y1="281" x2="890" y2="342" stroke="#c2500f" stroke-width="2" marker-end="url(#o)"/>
+
+<!-- Connexion résiduelle 1 -->
+<path d="M890,335 H1095 V477 H906" fill="none" stroke="#c2500f" stroke-width="1.6" marker-end="url(#o)"/>
+<circle cx="890" cy="335" r="3.5" fill="#c2500f"/>
+
+<rect x="790" y="345" width="200" height="32" rx="6" fill="#fdf0e6" stroke="#c2500f" stroke-width="1.6"/>
+<text x="890" y="366" font-size="14">LayerNorm</text>
+
+<line x1="890" y1="377" x2="890" y2="389" stroke="#c2500f" stroke-width="2" marker-end="url(#o)"/>
+
+<rect x="720" y="392" width="340" height="62" rx="8" fill="#fdf0e6" stroke="#c2500f" stroke-width="2"/>
+<text x="890" y="416" font-weight="bold">Self-attention (multi-têtes)</text>
+<text x="890" y="440" font-size="14">chaque token regarde les précédents</text>
+
+<line x1="890" y1="454" x2="890" y2="461" stroke="#c2500f" stroke-width="2" marker-end="url(#o)"/>
+
+<circle cx="890" cy="477" r="13" fill="#ffffff" stroke="#c2500f" stroke-width="2"/>
+<text x="890" y="483" font-size="18" fill="#c2500f">+</text>
+
+<line x1="890" y1="490" x2="890" y2="507" stroke="#c2500f" stroke-width="2" marker-end="url(#o)"/>
+
+<!-- Connexion résiduelle 2 -->
+<path d="M890,497 H1095 V667 H906" fill="none" stroke="#c2500f" stroke-width="1.6" marker-end="url(#o)"/>
+<circle cx="890" cy="497" r="3.5" fill="#c2500f"/>
+<text x="1105" y="585" font-size="12" fill="#c2500f" transform="rotate(90 1105 585)">résiduel</text>
+<text x="1105" y="405" font-size="12" fill="#c2500f" transform="rotate(90 1105 405)">résiduel</text>
+
+<rect x="790" y="510" width="200" height="32" rx="6" fill="#fdf0e6" stroke="#c2500f" stroke-width="1.6"/>
+<text x="890" y="531" font-size="14">LayerNorm</text>
+
+<line x1="890" y1="542" x2="890" y2="552" stroke="#c2500f" stroke-width="2" marker-end="url(#o)"/>
+
+<!-- MLP feed-forward -->
+<rect x="720" y="555" width="340" height="92" rx="8" fill="#e8f5ec" stroke="#2f7d4f" stroke-width="2.5"/>
+<text x="890" y="577" font-weight="bold" fill="#2f7d4f">MLP (feed-forward)</text>
+<rect x="745" y="587" width="290" height="24" rx="5" fill="#ffffff" stroke="#2f7d4f" stroke-width="1.2"/>
+<text x="890" y="604" font-size="14">Dense d → 4d + GELU</text>
+<rect x="745" y="617" width="290" height="24" rx="5" fill="#ffffff" stroke="#2f7d4f" stroke-width="1.2"/>
+<text x="890" y="634" font-size="14">Dense 4d → d</text>
+
+<line x1="890" y1="647" x2="890" y2="651" stroke="#c2500f" stroke-width="2"/>
+
+<circle cx="890" cy="667" r="13" fill="#ffffff" stroke="#c2500f" stroke-width="2"/>
+<text x="890" y="673" font-size="18" fill="#c2500f">+</text>
+
+<line x1="890" y1="680" x2="890" y2="717" stroke="#c2500f" stroke-width="2" marker-end="url(#o)"/>
+
+<!-- LayerNorm final -->
+<rect x="790" y="720" width="200" height="34" rx="6" fill="#fdf0e6" stroke="#c2500f" stroke-width="1.6"/>
+<text x="890" y="742" font-size="14">LayerNorm final</text>
+
+<line x1="890" y1="754" x2="890" y2="777" stroke="#c2500f" stroke-width="2" marker-end="url(#o)"/>
+
+<!-- Sortie -->
+<rect x="720" y="780" width="340" height="62" rx="8" fill="#e8f5ec" stroke="#2f7d4f" stroke-width="2.5"/>
+<text x="890" y="806" font-weight="bold">Dense d → vocabulaire + softmax</text>
+<text x="890" y="829" font-size="14">1 proba par token (~50k à 200k classes)</text>
+
+<line x1="890" y1="842" x2="890" y2="867" stroke="#c2500f" stroke-width="2" marker-end="url(#o)"/>
+
+<!-- Loss -->
+<rect x="720" y="870" width="340" height="56" rx="8" fill="#e8f5ec" stroke="#2f7d4f" stroke-width="2.5"/>
+<text x="890" y="893" font-weight="bold">Loss : cross-entropy</text>
+<text x="890" y="915" font-size="14">−log P(vrai token suivant)</text>
+
+<!-- Boucle de génération autorégressive -->
+<path d="M1060,811 H1152 V163 H1063" fill="none" stroke="#c2500f" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#o)"/>
+<text x="1172" y="487" font-size="13" fill="#c2500f" transform="rotate(90 1172 487)">génération : le token prédit est ajouté au texte, puis on recommence</text>
+
+<!-- Paramètres -->
+<text x="890" y="975" font-size="24" font-weight="bold" fill="#c2500f">10⁸ à 10¹² paramètres</text>
+<text x="890" y="999" font-size="14" fill="#52606d">GPT-2 small : 124 M · grands modèles : centaines de milliards</text>
+
+<!-- ===================== LIENS ENTRE LES DEUX ===================== -->
+<line x1="456" y1="601" x2="714" y2="601" stroke="#2f7d4f" stroke-width="2" stroke-dasharray="6 4" marker-start="url(#g)" marker-end="url(#g)"/>
+<rect x="490" y="579" width="120" height="20" fill="#ffffff"/>
+<text x="550" y="594" font-size="14" font-weight="bold" fill="#2f7d4f">même structure</text>
+
+<line x1="456" y1="811" x2="714" y2="811" stroke="#2f7d4f" stroke-width="2" stroke-dasharray="6 4" marker-start="url(#g)" marker-end="url(#g)"/>
+<text x="585" y="803" font-size="14" font-weight="bold" fill="#2f7d4f">même softmax</text>
+
+<line x1="456" y1="898" x2="714" y2="898" stroke="#2f7d4f" stroke-width="2" stroke-dasharray="6 4" marker-start="url(#g)" marker-end="url(#g)"/>
+<text x="585" y="890" font-size="14" font-weight="bold" fill="#2f7d4f">même formule</text>
+
+<!-- ===================== TABLEAU RÉCAPITULATIF ===================== -->
+<line x1="40" y1="1025" x2="1160" y2="1025" stroke="#cbd2d9" stroke-width="1.5"/>
+<g font-size="14" text-anchor="start">
+<text x="60" y="1052" font-weight="bold" fill="#52606d">En résumé</text>
+<text x="320" y="1052" font-weight="bold" fill="#2563a8">Ce MLP</text>
+<text x="720" y="1052" font-weight="bold" fill="#c2500f">LLM</text>
+
+<rect x="40" y="1062" width="1120" height="30" fill="#f5f7fa"/>
+<text x="60" y="1082" font-weight="bold">Entrée</text>
+<text x="320" y="1082">30 nombres, taille fixe</text>
+<text x="720" y="1082">séquence de tokens, taille variable</text>
+
+<text x="60" y="1114" font-weight="bold">Profondeur</text>
+<text x="320" y="1114">3 couches denses</text>
+<text x="720" y="1114">N blocs × (attention + MLP)</text>
+
+<rect x="40" y="1126" width="1120" height="30" fill="#f5f7fa"/>
+<text x="60" y="1146" font-weight="bold">Activation</text>
+<text x="320" y="1146">sigmoïde</text>
+<text x="720" y="1146">GELU / SwiGLU</text>
+
+<text x="60" y="1178" font-weight="bold">Mélange entre éléments</text>
+<text x="320" y="1178">aucun : 1 exemple = 1 vecteur</text>
+<text x="720" y="1178">self-attention entre les tokens</text>
+
+<rect x="40" y="1190" width="1120" height="30" fill="#f5f7fa"/>
+<text x="60" y="1210" font-weight="bold">Entraînement</text>
+<text x="320" y="1210" fill="#2f7d4f">backprop + descente de gradient</text>
+<text x="720" y="1210" fill="#2f7d4f">idem (optimiseur Adam, des milliers de GPU)</text>
+
+<text x="60" y="1242" font-weight="bold">Prédiction</text>
+<text x="320" y="1242">1 passe → B ou M</text>
+<text x="720" y="1242">1 passe par token généré</text>
+</g>
+</svg>

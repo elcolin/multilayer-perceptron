@@ -9,8 +9,8 @@ class Layer
 {
     private:
         std::vector<Perceptron<Activation>> _neurons;
+        std::vector<double>                 _input;;
         const std::size_t                   _nIn;
-        std::vector<double>                 _input;
     public:
         Layer(const std::size_t nIn, const std::size_t nOut, std::mt19937& rng) : _nIn(nIn)
         {
@@ -23,17 +23,22 @@ class Layer
         std::vector<double> forward(const std::vector<double> &x)
         {
             std::vector<double> out;
+            _input = x;
             out.reserve(_neurons.size());
             for (auto &neuron : _neurons)
                 out.push_back(neuron.forward(x));
-            _input = out;
             return out;
         };
         std::vector<double> backward(std::vector<double> grad)
         {
             std::vector<double> inputGrad(_nIn, 0.0);
             for (size_t i = 0; i < _neurons.size(); i++)
-                inputGrad.push_back(_neurons[i].backward(grad, _input[i]));
+                _neurons[i].backward(grad[i], inputGrad, _input);
             return inputGrad;
         };
+        void update(double const eta)
+        {
+            for (auto it = _neurons.begin(); it != _neurons.end(); it++)
+                it->update(eta);
+        }
 };

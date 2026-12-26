@@ -77,3 +77,30 @@ TEST_CASE("Softmax")
         CHECK_THROWS_WITH(Softmax::apply(std::vector<double>{}), doctest::Contains("empty"));
     }
 }
+
+TEST_CASE("Linear")
+{
+    SUBCASE("Apply returns its input")
+    {
+        CHECK(Linear::apply(0.0)   == Approx(0.0));
+        CHECK(Linear::apply(3.5)   == Approx(3.5));
+        CHECK(Linear::apply(-42.0) == Approx(-42.0));
+    }
+    SUBCASE("Derivative is always 1")
+    {
+        CHECK(Linear::derivative(0.0)    == Approx(1.0));
+        CHECK(Linear::derivative(3.5)    == Approx(1.0));
+        CHECK(Linear::derivative(-42.0)  == Approx(1.0));
+    }
+}
+
+TEST_CASE("Sigmoid derivative matches the numerical derivative")
+{
+    // f'(z) ~ (f(z + h) - f(z - h)) / 2h
+    const double h = 1e-6;
+    for (double z : {-5.0, -1.5, 0.0, 0.3, 2.0, 7.0})
+    {
+        const double numeric = (Sigmoid::apply(z + h) - Sigmoid::apply(z - h)) / (2 * h);
+        CHECK(Sigmoid::derivative(z) == Approx(numeric).epsilon(1e-6));
+    }
+}
