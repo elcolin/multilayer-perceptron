@@ -357,6 +357,23 @@ def mark_best(ax: Axes, df: pd.DataFrame, best: tuple[str, pd.Series] | None, la
         note.anchor = (at, None)
 
 
+def fit_text(text: plt.Text, width: float) -> None:
+    """Fait tenir une valeur dans width pouces : police reduite, puis retour a la ligne entre deux couches."""
+    parts, largest = text.get_text().split(" → "), text.get_fontsize()
+    for lines in range(1, 4):
+        per_line = -(-len(parts) // lines)
+        rows = [" → ".join(parts[i:i + per_line]) for i in range(0, len(parts), per_line)]
+        text.set_text(" →\n".join(rows))
+        text.set_fontsize(largest)
+        needed = text.get_window_extent().width / text.get_figure(root=True).dpi
+        size = largest * min(1.0, width / needed)
+        if lines > 1:
+            size = min(size, 36 / lines)        # hauteur disponible entre le titre et la precision
+        text.set_fontsize(size)
+        if size >= 14:
+            return
+
+
 def tile(sub: SubFigure, size: tuple[float, float], label: str, value: str, hint: str = "",
          accent: str | None = None) -> None:
     """Une tuile : petit titre, gros chiffre, precision en dessous."""
@@ -367,8 +384,9 @@ def tile(sub: SubFigure, size: tuple[float, float], label: str, value: str, hint
         x += 0.05
     sub.text(x, 0.78, label.upper(), color=theme["text2"], fontsize=8.5, fontweight="bold",
              va="center", transform=sub.transSubfigure)
-    sub.text(0.08, 0.45, value, color=theme["text"], fontsize=24, fontweight="bold",
-             va="center", transform=sub.transSubfigure)
+    text = sub.text(0.08, 0.45, value, color=theme["text"], fontsize=24, fontweight="bold",
+                    va="center", transform=sub.transSubfigure)
+    fit_text(text, 0.84 * size[0])
     if hint:
         sub.text(0.08, 0.15, hint, color=theme["text2"], fontsize=9, va="center",
                  transform=sub.transSubfigure)

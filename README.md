@@ -34,6 +34,7 @@ Le plus simple, avec `make` :
 | `make train EPOCHS=0` | sans limite : fermer la fenêtre (ou Ctrl-C) pour arrêter |
 | `make train LAYERS="32 16 8"` | couches cachées : une valeur par couche (défaut : `24 24`) |
 | `make train SEED=42` | graine de l'initialisation des poids (défaut : aléatoire ; la graine tirée est affichée et archivée) |
+| `make train LIVE=0` | sans la fenêtre des courbes : les epochs s'affichent dans le terminal, `make plot` montre les courbes ensuite |
 | `make train DATA=output/datasets/<date>` | un autre découpage que le plus récent (ou `TRAIN=... VALID=...`) |
 
 La sortie de `make train` est aussi enregistrée dans `output/metrics.csv`, que l'on peut revoir ensuite :

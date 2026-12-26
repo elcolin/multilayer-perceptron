@@ -50,6 +50,7 @@ METRICS		:= output/metrics.csv
 # make train DATA=output/datasets/<date>   -> un autre decoupage (ou TRAIN=a.csv VALID=b.csv)
 # make train LAYERS="32 16 8" -> une valeur par couche cachee (defaut : 24 24)
 # make train SEED=42         -> graine des poids (defaut : aleatoire, affichee pour rejouer le run)
+# make train LIVE=0          -> sans fenetre : les epochs dans le terminal, les courbes ensuite avec make plot
 # la sortie de make train est aussi gardee dans $(METRICS), que rejouent :
 # make plot                  -> image fixe
 # make replay                -> animation dans une fenetre
@@ -69,6 +70,7 @@ VALID		?= $(if $(DATA),$(DATA)/validation.csv)
 EPOCHS		?= 100
 LAYERS		?=
 SEED		?=
+LIVE		?= 1
 MODEL		?= $(lastword $(sort $(wildcard output/models/*.txt)))
 # la validation du decoupage qui a servi a entrainer ce modele, notee dans son fichier
 TEST		?= $(if $(MODEL),$(shell sed -n 's/^\# validation : //p' $(MODEL)))
@@ -128,7 +130,7 @@ plot: $(VENV)
 train: $(NAME) $(VENV)
 	@test -n "$(TRAIN)" || { printf "no dataset in output/datasets/, run scripts/preprocess.py first\n" >&2; exit 1; }
 	@printf "$(BLUE)  training$(RESET) $(TRAIN)\n$(BLUE)  validation$(RESET) $(VALID)\n"
-	@./$(NAME) $(TRAIN) --validation $(VALID) --epochs $(EPOCHS) $(if $(strip $(LAYERS)),--layer $(LAYERS)) $(if $(SEED),--seed $(SEED)) --color | tee $(METRICS) /dev/stderr | $(PYTHON) $(PLOT) - --live
+	@./$(NAME) $(TRAIN) --validation $(VALID) --epochs $(EPOCHS) $(if $(strip $(LAYERS)),--layer $(LAYERS)) $(if $(SEED),--seed $(SEED)) --color | tee $(METRICS) $(if $(filter 0,$(LIVE)),,/dev/stderr | $(PYTHON) $(PLOT) - --live)
 
 predict: $(NAME)
 	@test -n "$(MODEL)" || { printf "no model in output/models/, run make train first\n" >&2; exit 1; }
