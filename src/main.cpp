@@ -3,11 +3,14 @@
 #include "display.hpp"
 #include "history.hpp"
 #include "metrics.hpp"
+#include "model.hpp"
 #include "network.hpp"
 
 #include <algorithm>
+#include <csignal>
 #include <cstdlib>
 #include <exception>
+#include <filesystem>
 #include <iostream>
 #include <string>
 #include <optional>
@@ -36,6 +39,34 @@ static Metrics evaluate(Network& net, const Dataset& data)
     return {loss / data.X.size(), static_cast<double>(correct) / data.X.size()};
 }
 
+// --predict : recharge un modele et le mesure sur un CSV, sans entrainement.
+static int predict(const std::string& modelPath, const std::string& csvPath, bool color)
+{
+    try
+    {
+        Network           net      = model::load(modelPath);
+        const Dataset     data     = loadCsv(csvPath);
+        const std::size_t expected = net.sizes().front();
+        if (data.X.front().size() != expected)
+            throw std::runtime_error(csvPath + " has " + std::to_string(data.X.front().size())
+                                     + " features, the model expects " + std::to_string(expected));
+        display::Printer out(std::cout, color, 0);
+        std::cout << "model  : " << modelPath << "\ndata   : " << csvPath << '\n';
+        out.shape("x_test", data.X.size(), expected, data.y);
+        out.evaluation(evaluate(net, data), data.X.size());
+        return 0;
+    }
+    catch (const std::exception& e)
+    {
+        std::cerr << "error: " << e.what() << '\n';
+        return 1;
+    }
+}
+
+// Ctrl-C, ou fenetre de plot.py fermee (SIGPIPE) : on finit l'epoch en cours, puis on enregistre le modele.
+static volatile std::sig_atomic_t g_signal = 0;
+static void onSignal(int signal) { g_signal = signal; }
+
 int main(int argc, char** argv)
 {
     argparse::ArgumentParser program("mlp");
@@ -61,6 +92,14 @@ int main(int argc, char** argv)
     program.add_argument("--no-history")
         .help("n'enregistre pas l'historique")
         .flag();
+    program.add_argument("--models")
+        .help("dossier ou enregistrer le modele entraine")
+        .default_value(std::string("output/models"));
+    program.add_argument("--no-model")
+        .help("n'enregistre pas le modele")
+        .flag();
+    program.add_argument("-p", "--predict")
+        .help("recharge ce modele et le mesure sur le CSV donne, sans entrainement");
     program.add_argument("--color")
         .help("force les couleurs (par defaut : seulement si la sortie est un terminal)")
         .flag();
@@ -74,6 +113,12 @@ int main(int argc, char** argv)
         std::cerr << "error: " << e.what() << '\n' << program;
         return 1;
     }
+    // couleurs : forcees par --color, sinon seulement vers un terminal (et pas si NO_COLOR est defini)
+    const bool color = program.get<bool>("--color")
+                    || (isatty(STDOUT_FILENO) && std::getenv("NO_COLOR") == nullptr);
+    if (auto path = program.present("--predict"))
+        return predict(*path, program.get<std::string>("training"), color);
+
     const int epochs = program.get<int>("--epochs");
     if (epochs < 0)
     {
@@ -115,9 +160,6 @@ int main(int argc, char** argv)
                   << " features, training has " << nFeatures << '\n';
         return 1;
     }
-    // couleurs : forcees par --color, sinon seulement vers un terminal (et pas si NO_COLOR est defini)
-    const bool color = program.get<bool>("--color")
-                    || (isatty(STDOUT_FILENO) && std::getenv("NO_COLOR") == nullptr);
     display::Printer out(std::cout, color, epochs);
     out.shape("x_train", train.X.size(), nFeatures, train.y);
     if (val)
@@ -151,8 +193,12 @@ int main(int argc, char** argv)
         }
     }
 
+    for (int signal : {SIGINT, SIGTERM, SIGPIPE})
+        std::signal(signal, onSignal);
+
     Metrics last{};
-    for (long epoch = 1; epochs == 0 || epoch <= epochs; ++epoch)
+    long    done = 0;       // epochs terminees
+    for (long epoch = 1; !g_signal && (epochs == 0 || epoch <= epochs); ++epoch)
     {
         double      loss    = 0.0;
         std::size_t correct = 0;
@@ -172,9 +218,28 @@ int main(int argc, char** argv)
         out.epoch(epoch, last, v);
         if (history)
             history->epoch(epoch, last, v);
+        done = epoch;
     }
     out.summary(last);
     if (history)
-        out.saved(history->path());
-    return 0;
+        out.saved("history", history->path());
+    if (!program.get<bool>("--no-model") && done > 0)
+    {
+        // meme nom que l'historique, pour retrouver l'un a partir de l'autre
+        const std::string stem = history ? std::filesystem::path(history->path()).stem().string()
+                                         : model::defaultStem(hidden);
+        try
+        {
+            const auto path = model::freePath(program.get<std::string>("--models"), stem);
+            model::save(path, net, {program.get<std::string>("training"), program.present("--validation"),
+                                    eta, done, seed});
+            out.saved("model", path.string());
+        }
+        catch (const std::exception& e)
+        {
+            std::cerr << "error: model not saved: " << e.what() << '\n';
+            return 1;
+        }
+    }
+    return g_signal ? 128 + g_signal : 0;
 }

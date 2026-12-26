@@ -9,7 +9,7 @@ class Network {
         Layer<Linear>               _output;
         std::vector<Layer<Sigmoid>> _hidden;
     public:
-        Network(size_t nIn, std::vector<std::size_t>& hidden, size_t nOut, std::mt19937& rng)
+        Network(size_t nIn, const std::vector<std::size_t>& hidden, size_t nOut, std::mt19937& rng)
             : _output(hidden.empty() ? nIn : hidden.back(), nOut, rng)
         {
             for (std::size_t n : hidden)
@@ -35,6 +35,29 @@ class Network {
             _output.update(eta);
             for (auto it = _hidden.begin(); it != _hidden.end(); it++)
                 it->update(eta);
+        }
+        // tailles de l'entree, des couches cachees et de la sortie : {30, 24, 24, 2}
+        std::vector<std::size_t> sizes() const
+        {
+            std::vector<std::size_t> out;
+            for (const auto& layer : _hidden)
+                out.push_back(layer.nIn());
+            out.push_back(_output.nIn());
+            out.push_back(_output.nOut());
+            return out;
+        }
+        // poids de toutes les couches, dans l'ordre du forward
+        void write(std::ostream& out) const
+        {
+            for (const auto& layer : _hidden)
+                layer.write(out);
+            _output.write(out);
+        }
+        void read(std::istream& in)
+        {
+            for (auto& layer : _hidden)
+                layer.read(in);
+            _output.read(in);
         }
 
 };

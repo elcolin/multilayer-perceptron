@@ -30,6 +30,7 @@ import threading
 from pathlib import Path
 
 import matplotlib.pyplot as plt
+from matplotlib.backend_tools import Cursors
 import numpy as np
 from matplotlib.animation import FFMpegWriter, FuncAnimation, PillowWriter
 import pandas as pd
@@ -37,6 +38,7 @@ from matplotlib import font_manager
 from matplotlib.axes import Axes
 from matplotlib.colors import to_rgb
 from matplotlib.figure import Figure, SubFigure
+from matplotlib.offsetbox import AnnotationBbox, HPacker, TextArea, VPacker
 from matplotlib.patches import FancyBboxPatch, Polygon
 from matplotlib.ticker import MaxNLocator, PercentFormatter
 
@@ -85,6 +87,7 @@ def pick_font() -> None:
 
 
 pick_font()
+plt.rcParams["axes.formatter.useoffset"] = False   # en zoom : 0.1043 et non "+1.04e-1" au bout de l'axe
 
 
 def read_text(source: str) -> str:
@@ -189,6 +192,18 @@ def card(sub: SubFigure, width: float, height: float) -> None:
         fc=theme["card"], ec=theme["border"], lw=1))
 
 
+class Percent(PercentFormatter):
+    """Pourcentages, avec des decimales seulement si le zoom en a besoin."""
+
+    def __init__(self) -> None:
+        super().__init__(xmax=1, decimals=0)
+
+    def __call__(self, x: float, pos: int | None = None) -> str:
+        lo, hi = self.axis.get_view_interval()
+        self.decimals = 0 if hi - lo > 0.08 else 1 if hi - lo > 0.008 else 2
+        return super().__call__(x, pos)
+
+
 def style(ax: Axes, title: str) -> None:
     ax.set_facecolor("none")
     ax.set_title(title, loc="left", color=theme["text"], fontweight="bold", fontsize=12, pad=14)
@@ -225,8 +240,10 @@ def draw(ax: Axes, df: pd.DataFrame, metric: str) -> None:
     for split, label in SPLITS.items():
         col = f"{split}_{metric}"
         if col in df.columns:
-            ax.plot(df["epoch"], df[col], color=theme[split], lw=2.2, marker=marker, label=label,
-                    solid_capstyle="round", zorder=3)
+            line, = ax.plot(df["epoch"], df[col], color=theme[split], lw=2.2, marker=marker, label=label,
+                            solid_capstyle="round", zorder=3)
+            line.curve = (0, "", split)         # numero du run, nom, split : lu par Explorer
+    ax.metric = metric
 
 
 def fills(ax: Axes, df: pd.DataFrame, metric: str) -> None:
@@ -284,16 +301,18 @@ def place_end_labels(ax: Axes, ends: list[tuple[str, float, float]], metric: str
     heights = dict(zip(map(id, labelled), spread_labels(ax, labelled)))
     for color, x, y in ends:
         if pulse is None:
-            ax.plot(x, y, "o", ms=15, color=color, alpha=0.22, mew=0, zorder=4, clip_on=False)  # halo
+            halo, = ax.plot(x, y, "o", ms=15, color=color, alpha=0.22, mew=0, zorder=4, clip_on=False)
         else:
-            ax.plot(x, y, "o", ms=10 + 18 * pulse, color=color, alpha=0.45 * (1 - pulse) ** 1.5,
-                    mew=0, zorder=4, clip_on=False)
-        ax.plot(x, y, "o", ms=6.5, color=color, mec=theme["card"], mew=1.5, zorder=5, clip_on=False)
+            halo, = ax.plot(x, y, "o", ms=10 + 18 * pulse, color=color, alpha=0.45 * (1 - pulse) ** 1.5,
+                            mew=0, zorder=4, clip_on=False)
+        dot, = ax.plot(x, y, "o", ms=6.5, color=color, mec=theme["card"], mew=1.5, zorder=5, clip_on=False)
+        halo.anchor = dot.anchor = (x, y)       # ces reperes debordent du graphique : Explorer les cache hors champ
     for e in labelled:
         x, ty = e[1], heights[id(e)]
-        ax.annotate(fmt(e[2]), (x, ty), xytext=(10, 0), textcoords="offset points", va="center",
-                    color=theme["text"], fontsize=10, fontweight="bold", annotation_clip=False, zorder=6,
-                    bbox={"boxstyle": "round,pad=0.25", "fc": theme["card"], "ec": "none", "alpha": 0.85})
+        note = ax.annotate(fmt(e[2]), (x, ty), xytext=(10, 0), textcoords="offset points", va="center",
+                           color=theme["text"], fontsize=10, fontweight="bold", annotation_clip=False, zorder=6,
+                           bbox={"boxstyle": "round,pad=0.25", "fc": theme["card"], "ec": "none", "alpha": 0.85})
+        note.anchor, note.home = (x, e[2]), (x, ty)
 
 
 def last_point(df: pd.DataFrame, col: str) -> tuple[float, float] | None:
@@ -332,9 +351,10 @@ def mark_best(ax: Axes, df: pd.DataFrame, best: tuple[str, pd.Series] | None, la
     ax.axvspan(at, last, color=theme["shade"], zorder=0, lw=0)
     ax.axvline(at, color=theme["text2"], lw=1, ls=(0, (4, 3)), zorder=2)
     if label:
-        ax.annotate(f"meilleure epoch ({at:.0f})\nla {SPLITS[split].lower()} ne progresse plus",
-                    (at, 1), xycoords=("data", "axes fraction"), xytext=(8, -4),
-                    textcoords="offset points", va="top", fontsize=9, color=theme["text2"])
+        note = ax.annotate(f"meilleure epoch ({at:.0f})\nla {SPLITS[split].lower()} ne progresse plus",
+                           (at, 1), xycoords=("data", "axes fraction"), xytext=(8, -4),
+                           textcoords="offset points", va="top", fontsize=9, color=theme["text2"])
+        note.anchor = (at, None)
 
 
 def tile(sub: SubFigure, size: tuple[float, float], label: str, value: str, hint: str = "",
@@ -438,7 +458,7 @@ def render(fig: Figure, df: pd.DataFrame, info: dict[str, str], limits: Limits |
         if metric == "loss":
             ax.set_ylim(bottom=0)
         else:
-            ax.yaxis.set_major_formatter(PercentFormatter(xmax=1, decimals=0))
+            ax.yaxis.set_major_formatter(Percent())
             ax.set_ylim(top=1.0)
         if limits:
             ax.set_ylim(limits[metric][1])
@@ -449,6 +469,231 @@ def render(fig: Figure, df: pd.DataFrame, info: dict[str, str], limits: Limits |
         if i == len(metrics) - 1 and len(handles) > 1:   # une seule legende, en haut a droite
             ax.legend(handles, labels, loc="lower right", bbox_to_anchor=(1, 1.01), ncols=2,
                       frameon=False, labelcolor=theme["text2"], fontsize=9, handlelength=1.4)
+
+
+RunValues = tuple[str, str, dict[str, float]]    # nom du run, couleur, {split: valeur}
+
+
+class Explorer:
+    """Exploration des courbes a la souris : molette pour zoomer, glisser pour se deplacer, survol pour lire.
+
+    La molette resserre les epochs autour du curseur, sur les deux graphiques a la fois, et l'echelle
+    verticale s'ajuste aux courbes visibles. Pour cadrer une zone precise : la loupe de la fenetre.
+    Quand les graphiques sont retraces : remember() avant, refresh() apres, pour garder le zoom.
+    """
+
+    HINT = "molette : zoom   ·   glisser : déplacer   ·   double-clic : vue entière   ·   survol : valeurs exactes"
+
+    def __init__(self, fig: Figure) -> None:
+        self.fig, self.canvas = fig, fig.canvas
+        self.home: Limits = {}                  # vue entiere
+        self.view: Limits = {}                  # zoom en cours
+        self.background = None                  # image sans l'infobulle, pour ne pas tout redessiner
+        self.pressed = False
+        self.grab = None                        # deplacement : (metrique, x, y, limites) au moment du clic
+        for name, handler in (("scroll_event", self.on_scroll), ("motion_notify_event", self.on_move),
+                              ("button_press_event", self.on_press), ("button_release_event", self.on_release),
+                              ("axes_leave_event", self.on_leave), ("figure_leave_event", self.on_leave),
+                              ("draw_event", self.on_draw)):
+            self.canvas.mpl_connect(name, handler)
+        self.refresh()
+
+    def charts(self) -> list[Axes]:
+        return [ax for ax in self.fig.axes if hasattr(ax, "metric")]
+
+    def remember(self) -> None:
+        self.view = {ax.metric: (ax.get_xlim(), ax.get_ylim()) for ax in self.charts()
+                     if ax.metric in self.home and (ax.get_xlim(), ax.get_ylim()) != self.home[ax.metric]}
+
+    def refresh(self) -> None:
+        charts = self.charts()
+        if not charts:
+            return
+        self.home = {ax.metric: (ax.get_xlim(), ax.get_ylim()) for ax in charts}
+        if toolbar := self.canvas.toolbar:      # le bouton Home revient lui aussi a la vue entiere
+            toolbar.update()
+            toolbar.push_current()
+        if not any(t.get_text() == self.HINT for t in self.fig.texts):
+            self.fig.text(0.984, 0.975, self.HINT, ha="right", va="top", color=theme["text2"], fontsize=9)
+        for ax in charts:
+            for event in ("xlim_changed", "ylim_changed"):
+                ax.callbacks.connect(event, self.place_marks)
+            if ax.metric in self.view:
+                self.set_view(ax, *self.view[ax.metric])
+
+    @staticmethod
+    def set_view(ax: Axes, xlim: tuple[float, float], ylim: tuple[float, float]) -> None:
+        ax.set_xlim(xlim)
+        ax.set_ylim(ylim)
+
+    def place_marks(self, ax: Axes) -> None:
+        """Cache les reperes sortis du champ ; en zoom, les valeurs finales se recalent sur leur point."""
+        (x0, x1), (y0, y1) = ax.get_xlim(), ax.get_ylim()
+        full = ((x0, x1), (y0, y1)) == self.home.get(ax.metric)
+        for mark in [*ax.lines, *ax.texts]:
+            if not hasattr(mark, "anchor"):
+                continue
+            x, y = mark.anchor
+            mark.set_visible(full or (x0 <= x <= x1 and (y is None or y0 <= y <= y1)))
+            if hasattr(mark, "home"):
+                mark.xy = mark.home if full else mark.anchor
+
+    def on_scroll(self, event) -> None:
+        ax = event.inaxes
+        if ax not in self.charts() or not event.step:
+            return
+        (x0, x1), (home0, home1) = ax.get_xlim(), self.home[ax.metric][0]
+        size = max((x1 - x0) * 0.8 ** float(np.clip(event.step, -5, 5)), min(4.0, home1 - home0))
+        if size >= home1 - home0:
+            self.reset()
+            return
+        lo = event.xdata - (event.xdata - x0) * size / (x1 - x0)    # l'epoch sous le curseur ne bouge pas
+        lo = min(max(lo, home0), home1 - size)                      # sans sortir de la vue entiere
+        for chart in self.charts():
+            self.set_view(chart, (lo, lo + size), self.fit(chart, lo, lo + size))
+        self.canvas.draw_idle()
+
+    def fit(self, ax: Axes, x0: float, x1: float) -> tuple[float, float]:
+        """Echelle verticale ajustee aux courbes entre deux epochs : une petite remontee devient visible."""
+        home0, home1 = self.home[ax.metric][1]
+        seen = [np.empty(0)]
+        for line in ax.lines:
+            if hasattr(line, "curve"):
+                x, y = (np.asarray(d, float) for d in line.get_data())
+                seen.append(y[(x >= x0) & (x <= x1) & np.isfinite(y)])
+        values = np.concatenate(seen)
+        if not len(values):
+            return home0, home1
+        margin = max((values.max() - values.min()) * 0.08, (home1 - home0) / 1000)
+        return max(float(values.min()) - margin, home0), min(float(values.max()) + margin, home1)
+
+    def reset(self) -> None:
+        for ax in self.charts():
+            self.set_view(ax, *self.home[ax.metric])
+        self.canvas.draw_idle()
+
+    def on_press(self, event) -> None:
+        self.pressed = True
+        toolbar = self.canvas.toolbar
+        if event.button != 1 or event.inaxes not in self.charts():
+            return
+        if event.dblclick:
+            self.reset()
+        elif not (toolbar and toolbar.mode):    # sinon la loupe ou la main de la fenetre s'en charge
+            ax = event.inaxes
+            self.grab = (ax.metric, event.x, event.y, (ax.get_xlim(), ax.get_ylim()))
+
+    def drag(self, event) -> None:
+        """Le point saisi suit le curseur, sans sortir de la vue entiere ; l'autre graphique suit les epochs."""
+        metric, from_x, from_y, (xlim, ylim) = self.grab
+        # retrouve par sa metrique : en live, le graphique a pu etre retrace depuis le clic
+        ax = next((chart for chart in self.charts() if chart.metric == metric), None)
+        if ax is None:
+            return
+
+        def move(limits: tuple[float, float], share: float, home: tuple[float, float]) -> tuple[float, float]:
+            size = limits[1] - limits[0]
+            if size >= home[1] - home[0]:
+                return home
+            lo = min(max(limits[0] - share * size, home[0]), home[1] - size)
+            return lo, lo + size
+
+        home_x, home_y = self.home[metric]
+        x = move(xlim, (event.x - from_x) / ax.bbox.width, home_x)
+        y = move(ylim, (event.y - from_y) / ax.bbox.height, home_y)
+        if (x, y) == (ax.get_xlim(), ax.get_ylim()):
+            return
+        self.canvas.set_cursor(Cursors.MOVE)
+        self.set_view(ax, x, y)
+        for other in self.charts():
+            if other is not ax and not np.allclose(other.get_xlim(), x):
+                self.set_view(other, x, self.fit(other, *x))
+        self.canvas.draw_idle()
+
+    def on_release(self, _event) -> None:
+        self.pressed = False
+        if self.grab:
+            self.grab = None
+            self.canvas.set_cursor(Cursors.POINTER)
+
+    def on_draw(self, _event) -> None:
+        if self.canvas.supports_blit and not self.canvas.is_saving():
+            self.background = self.canvas.copy_from_bbox(self.fig.bbox)
+
+    def on_leave(self, _event) -> None:
+        if self.background is not None and not self.pressed:
+            self.canvas.restore_region(self.background)
+            self.canvas.blit(self.fig.bbox)
+
+    def on_move(self, event) -> None:
+        if self.grab:
+            self.drag(event)
+            return
+        if self.background is None or self.pressed or event.inaxes not in self.charts():
+            return
+        curves = [line for line in event.inaxes.lines if hasattr(line, "curve")]
+        if not curves:
+            return
+        epochs = np.unique(np.concatenate([np.asarray(line.get_xdata(), float) for line in curves]))
+        epoch = float(epochs[np.abs(epochs - event.xdata).argmin()])
+        self.canvas.restore_region(self.background)
+        for ax in self.charts():                # la meme epoch est reperee sur les deux graphiques
+            self.paint(ax, plt.Line2D([epoch, epoch], [0, 1], color=theme["text2"], lw=1,
+                                      transform=ax.get_xaxis_transform()))
+        self.paint(event.inaxes, self.tooltip(event, epoch, self.values_at(curves, epoch)))
+        self.canvas.blit(self.fig.bbox)
+
+    def paint(self, ax: Axes, artist) -> None:
+        """Dessine par-dessus l'image, sans ajouter l'element au graphique."""
+        artist.set_figure(ax.get_figure(root=False))
+        artist.axes = ax
+        if isinstance(artist, plt.Line2D):
+            artist.set_clip_path(ax.patch)
+        artist.draw(self.canvas.get_renderer())
+
+    @staticmethod
+    def values_at(curves: list[plt.Line2D], epoch: float) -> list[RunValues]:
+        """(nom du run, couleur, {split: valeur}) a cette epoch ; un run plus court n'y figure pas."""
+        found: dict[int, RunValues] = {}        # par numero : deux runs peuvent avoir le meme nom
+        for line in curves:
+            run, name, split = line.curve
+            at = np.flatnonzero(np.asarray(line.get_xdata(), float) == epoch)
+            if len(at) and np.isfinite(value := float(np.asarray(line.get_ydata(), float)[at[0]])):
+                found.setdefault(run, (name, line.get_color(), {}))[2][split] = value
+        return list(found.values())
+
+    @staticmethod
+    def tooltip(event, epoch: float, values: list[RunValues]) -> AnnotationBbox:
+        percent = event.inaxes.metric == "accuracy"
+        fmt = (lambda v: f"{v:.2%}") if percent else (lambda v: f"{v:.4f}")
+        gap = (lambda v: f"{v * 100:+.2f} pts") if percent else (lambda v: f"{v:+.4f}")
+
+        def text(s: str, color: str, bold: bool = False) -> TextArea:
+            return TextArea(s, textprops={"color": color, "fontsize": 9.5, "fontweight": "bold" if bold else "normal"})
+
+        columns: list[list[TextArea]] = []
+        if [name for name, *_ in values] == [""]:             # un seul run : une ligne par courbe
+            splits = values[0][2]
+            rows = [(SPLITS[k], theme[k], fmt(splits[k])) for k in ("val", "train") if k in splits]
+            if len(splits) == 2:
+                rows.append(("Écart", theme["text2"], gap(splits["val"] - splits["train"])))
+            columns = [[text(name, color, True) for name, color, _ in rows], [text(v, theme["text"]) for *_, v in rows]]
+        else:                                   # comparaison : une ligne par run
+            columns = [[text("run", theme["text2"]), *(text(run, color, True) for run, color, _ in values)]]
+            for title, cell in (("validation", lambda d: fmt(d["val"]) if "val" in d else "—"),
+                                ("entraînement", lambda d: fmt(d["train"]) if "train" in d else "—"),
+                                ("écart", lambda d: gap(d["val"] - d["train"]) if len(d) == 2 else "—")):
+                columns.append([text(title, theme["text2"]),
+                                *(text(cell(d), theme["text"]) for *_, d in values)])
+        table = HPacker(children=[VPacker(children=c, pad=0, sep=5) for c in columns], pad=0, sep=14, align="top")
+        content = VPacker(children=[text(f"Epoch {epoch:.0f}", theme["text"], True), table], pad=0, sep=7)
+        box = event.inaxes.bbox                 # du cote ou il y a de la place
+        right, up = event.x < box.x0 + box.width / 2, event.y < box.y0 + box.height / 2
+        return AnnotationBbox(content, (event.x, event.y), xycoords="figure pixels",
+                              xybox=(16 if right else -16, 12 if up else -12), boxcoords="offset points",
+                              box_alignment=(0 if right else 1, 0 if up else 1), pad=0.7, annotation_clip=False,
+                              bboxprops={"boxstyle": "round,pad=0.9,rounding_size=0.5", "fc": theme["shade"],
+                                         "ec": theme["border"], "lw": 1})
 
 
 Run = tuple[str, pd.DataFrame, dict[str, str]]   # (nom affiche, metriques, contexte)
@@ -595,6 +840,7 @@ def render_compare(fig: Figure, runs: list[Run], interactive: bool = False) -> N
     draw_charts()
     if not interactive:
         return
+    explorer = Explorer(fig)
 
     def on_click(event) -> None:
         toolbar = fig.canvas.toolbar
@@ -605,7 +851,9 @@ def render_compare(fig: Figure, runs: list[Run], interactive: bool = False) -> N
             if switch.hit(x, y):
                 visible[i] = not visible[i]
                 switch.set(visible[i])
+                explorer.remember()
                 draw_charts()
+                explorer.refresh()
                 fig.canvas.draw_idle()
                 return
 
@@ -615,22 +863,25 @@ def render_compare(fig: Figure, runs: list[Run], interactive: bool = False) -> N
 def draw_compare(ax: Axes, runs: list[Run], metric: str, visible: list[bool], key: bool) -> None:
     """Courbes des runs visibles ; les axes s'ajustent a ce qui est affiche."""
     ax.clear()
+    ax.metric = metric
     ends = []
-    for (_, df, _), color, shown in zip(runs, run_colors, visible):
+    for i, ((name, df, _), color, shown) in enumerate(zip(runs, run_colors, visible)):
         main_col = primary(df, metric)
         if main_col is None or not shown:
             continue
         train_col = f"train_{metric}"
         if main_col != train_col and train_col in df.columns:
-            ax.plot(df["epoch"], df[train_col], color=color, lw=1.3, ls=(0, (3, 2)), alpha=0.65, zorder=2)
-        ax.plot(df["epoch"], df[main_col], color=color, lw=2.2, solid_capstyle="round", zorder=3)
+            line, = ax.plot(df["epoch"], df[train_col], color=color, lw=1.3, ls=(0, (3, 2)), alpha=0.65, zorder=2)
+            line.curve = (i, name, "train")
+        line, = ax.plot(df["epoch"], df[main_col], color=color, lw=2.2, solid_capstyle="round", zorder=3)
+        line.curve = (i, name, main_col.split("_")[0])
         if pt := last_point(df, main_col):
             ends.append((color, *pt))
     style(ax, {"loss": "Coût moyen (entropie croisée)", "accuracy": "Précision"}[metric])
     if metric == "loss":
         ax.set_ylim(bottom=0)
     else:
-        ax.yaxis.set_major_formatter(PercentFormatter(xmax=1, decimals=0))
+        ax.yaxis.set_major_formatter(Percent())
         ax.set_ylim(top=1.0)
     if ends:
         place_end_labels(ax, ends, metric)
@@ -666,13 +917,17 @@ def live(refresh: float) -> None:
 
     threading.Thread(target=reader, daemon=True).start()
     fig = new_figure()
+    explorer = Explorer(fig)
     drawn = 0
     while plt.fignum_exists(fig.number):        # s'arrete si on ferme la fenetre
         if len(lines) != drawn:
             drawn = len(lines)
             try:
                 text = "".join(lines[:drawn])
-                render(fig, load_metrics(text), parse_info(text))
+                df = load_metrics(text)
+                explorer.remember()             # garde le zoom d'une epoch a l'autre
+                render(fig, df, parse_info(text))
+                explorer.refresh()
             except ValueError:                  # pas encore d'en-tete ou d'epoch
                 pass
         if done.is_set() and drawn == len(lines):
@@ -785,6 +1040,7 @@ def main() -> None:
             fig.savefig(args.save, dpi=150, facecolor=fig.get_facecolor())
             print(f"saved to {args.save}")
         else:
+            explorer = Explorer(fig)            # reference gardee : sans elle, plus d'evenements
             plt.show()
     except FileNotFoundError as e:
         print(f"error: file not found: {e.filename}", file=sys.stderr)

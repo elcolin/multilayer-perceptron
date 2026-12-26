@@ -45,4 +45,16 @@ class Layer
             for (auto it = _neurons.begin(); it != _neurons.end(); it++)
                 it->update(eta);
         }
+        std::size_t nIn() const { return _nIn; }
+        std::size_t nOut() const { return _neurons.size(); }
+        void write(std::ostream& out) const
+        {
+            for (const auto& neuron : _neurons)
+                neuron.write(out);
+        }
+        void read(std::istream& in)
+        {
+            for (auto& neuron : _neurons)
+                neuron.read(in);
+        }
 };

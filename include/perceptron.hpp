@@ -1,6 +1,8 @@
 #pragma once
 
 #include "activation.hpp"
+#include <istream>
+#include <ostream>
 #include <vector>
 #include <numeric>
 #include <stdexcept>
@@ -59,4 +61,18 @@ class Perceptron
             _bias = _bias - eta * _gradBias;
             _gradBias = 0;
         };
+        // une ligne : biais puis poids (voir model.hpp)
+        void write(std::ostream& out) const
+        {
+            out << _bias;
+            for (double w : _weights)
+                out << ' ' << w;
+            out << '\n';
+        }
+        void read(std::istream& in)
+        {
+            in >> _bias;
+            for (double& w : _weights)
+                in >> w;
+        }
 };

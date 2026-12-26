@@ -54,6 +54,9 @@ METRICS		:= output/metrics.csv
 # make plot                  -> image fixe
 # make replay                -> animation dans une fenetre
 # make replay SAVE=a.mp4     -> animation exportee (.mp4 ou .gif, ~1 min de rendu)
+# le modele entraine est enregistre dans output/models/, meme si le run est interrompu :
+# make predict               -> recharge le dernier modele et le mesure sur sa validation
+# make predict MODEL=output/models/a.txt TEST=b.csv
 # chaque run est aussi archive dans output/history/ (un CSV par entrainement) :
 # make history               -> tableau de tous les runs (SORT=loss : du meilleur au moins bon)
 # make compare               -> courbes des N derniers runs superposees (N=4 par defaut)
@@ -66,6 +69,9 @@ VALID		?= $(if $(DATA),$(DATA)/validation.csv)
 EPOCHS		?= 100
 LAYERS		?=
 SEED		?=
+MODEL		?= $(lastword $(sort $(wildcard output/models/*.txt)))
+# la validation du decoupage qui a servi a entrainer ce modele, notee dans son fichier
+TEST		?= $(if $(MODEL),$(shell sed -n 's/^\# validation : //p' $(MODEL)))
 HISTORY		:= scripts/history.py
 N			?= 4
 RUNS		?= $(shell ls output/history/*.csv 2>/dev/null | tail -n $(N))
@@ -124,6 +130,11 @@ train: $(NAME) $(VENV)
 	@printf "$(BLUE)  training$(RESET) $(TRAIN)\n$(BLUE)  validation$(RESET) $(VALID)\n"
 	@./$(NAME) $(TRAIN) --validation $(VALID) --epochs $(EPOCHS) $(if $(strip $(LAYERS)),--layer $(LAYERS)) $(if $(SEED),--seed $(SEED)) --color | tee $(METRICS) /dev/stderr | $(PYTHON) $(PLOT) - --live
 
+predict: $(NAME)
+	@test -n "$(MODEL)" || { printf "no model in output/models/, run make train first\n" >&2; exit 1; }
+	@test -n "$(TEST)" || { printf "no validation file for $(MODEL), use make predict TEST=file.csv\n" >&2; exit 1; }
+	@./$(NAME) $(TEST) --predict $(MODEL)
+
 history: $(VENV)
 	@$(PYTHON) $(HISTORY) $(if $(SORT),--sort $(SORT))
 
@@ -159,4 +170,4 @@ re: fclean all
 
 -include $(DEPS)
 
-.PHONY: all clean fclean vclean re venv plot train replay history compare test test_cpp test_py
+.PHONY: all clean fclean vclean re venv plot train predict replay history compare test test_cpp test_py

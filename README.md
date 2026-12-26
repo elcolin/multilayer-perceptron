@@ -44,6 +44,19 @@ La sortie de `make train` est aussi enregistrée dans `output/metrics.csv`, que 
 | `make replay` | rejoue le dernier entraînement en animation |
 | `make replay SAVE=entrainement.mp4` | exporte l'animation (`.mp4` ou `.gif`, environ 1 min de rendu) |
 
+### Réutiliser un modèle entraîné
+
+À la fin de l'entraînement, les poids de la dernière epoch sont enregistrés dans `output/models/<date>_<couches>.txt`
+(même nom que l'historique du run), y compris si l'entraînement est interrompu (Ctrl-C ou fenêtre fermée).
+
+| Commande | Effet |
+|---|---|
+| `make predict` | recharge le dernier modèle et le mesure sur le jeu de validation de son découpage |
+| `make predict MODEL=output/models/a.txt` | un modèle précis |
+| `make predict TEST=test.csv` | d'autres données : même format, normalisées avec la moyenne et l'écart type de l'entraînement |
+
+Un autre découpage de `data.csv` n'est pas un test valable : il contient des exemples déjà vus à l'entraînement.
+
 ### Historique et comparaison de modèles
 
 Chaque entraînement est archivé dans `output/history/<date>_<couches>.csv` : la configuration
@@ -64,6 +77,21 @@ cachées et les neurones de chacune) et marque le meilleur (plus faible coût de
 
 Dans la fenêtre, l'interrupteur à gauche de chaque run masque ou réaffiche ses courbes (validation et
 entraînement) ; les axes s'ajustent aux courbes visibles. Une image enregistrée avec `SAVE` les montre toutes.
+
+#### Regarder une zone de près
+
+Dans les fenêtres de `make train`, `make plot` et `make compare` :
+
+| Geste | Effet |
+|---|---|
+| molette | resserre ou élargit les epochs autour du curseur, sur les deux graphiques ; l'échelle verticale s'ajuste aux courbes visibles |
+| cliquer-glisser | déplace la vue zoomée ; l'autre graphique suit les mêmes epochs |
+| survol | valeurs exactes à cette epoch, et écart validation − entraînement |
+| double-clic | revient à la vue entière |
+| loupe de la barre d'outils | cadre une zone précise |
+
+Pour repérer un surapprentissage : zoomer autour du minimum du coût de validation. S'il remonte durablement
+pendant que l'entraînement continue de baisser (l'écart grandit), le réseau surapprend.
 
 Exemple pour comparer des architectures :
 
@@ -90,6 +118,9 @@ make
 | `-s`, `--seed` | aléatoire | graine de l'initialisation des poids : même graine, même run |
 | `--history DIR` | `output/history` | dossier où archiver le run |
 | `--no-history` | | n'archive pas le run |
+| `--models DIR` | `output/models` | dossier où enregistrer le modèle |
+| `--no-model` | | n'enregistre pas le modèle |
+| `-p`, `--predict MODELE` | | recharge ce modèle et le mesure sur le CSV donné, sans entraînement |
 | `--color` | auto | force les couleurs même hors d'un terminal |
 
 Sortie :
