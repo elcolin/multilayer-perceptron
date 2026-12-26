@@ -47,9 +47,15 @@ def clean(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-# def shuffle(df: pd.DataFrame, seed: int) -> pd.DataFrame:
-#     """Melange les lignes de facon reproductible."""
-#     pass
+def shuffle(df: pd.DataFrame, seed: int) -> pd.DataFrame:
+    """Melange les lignes de facon reproductible (meme seed -> meme ordre).
+
+    A faire avant split : data.csv n'est pas range au hasard, sans melange la
+    validation n'a pas la meme proportion de B et de M que l'entrainement.
+    """
+    if (not isinstance(df, pd.DataFrame)):
+        raise TypeError
+    return df.sample(frac=1, random_state=seed).reset_index(drop=True)
 
 
 def split(df: pd.DataFrame, train_ratio: float) -> tuple[pd.DataFrame, pd.DataFrame]:

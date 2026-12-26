@@ -118,6 +118,28 @@ def test_save_no_perm_file(tmp_path: Path, clean_df: pd.DataFrame):
         preprocess.save(clean_df, str(p))
 
 # ---------- split ----------
+def test_shuffle_keeps_rows(clean_df: pd.DataFrame):          # memes lignes, autre ordre possible
+    out = preprocess.shuffle(clean_df, seed=0)
+    assert len(out) == len(clean_df)
+    assert_frame_equal(out.sort_values(list(out.columns)).reset_index(drop=True),
+                       clean_df.sort_values(list(clean_df.columns)).reset_index(drop=True))
+
+
+def test_shuffle_same_seed_same_order(clean_df: pd.DataFrame):
+    assert_frame_equal(preprocess.shuffle(clean_df, seed=7), preprocess.shuffle(clean_df, seed=7))
+
+
+def test_shuffle_does_not_modify_input(clean_df: pd.DataFrame):
+    before = clean_df.copy()
+    preprocess.shuffle(clean_df, seed=0)
+    assert_frame_equal(clean_df, before)
+
+
+def test_shuffle_invalid_data():
+    with pytest.raises(TypeError):
+        preprocess.shuffle([1, 2, 3], seed=0)
+
+
 def test_split_no_data():
     with pytest.raises(pd.errors.EmptyDataError):
         empty = pd.DataFrame()
